@@ -48,7 +48,7 @@ export function Hero() {
           delay={0.3}
           text="Seu sistema solar merece cuidado especializado."
           highlight={[4, 5]}
-          highlightClass="text-sun"
+          highlightClass="text-sol"
           className="h-display max-w-[13ch] text-balance"
         />
 

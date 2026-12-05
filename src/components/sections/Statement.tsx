@@ -14,7 +14,7 @@ export function Statement() {
           as="p"
           text={site.slogan}
           highlight={[5, 6]}
-          highlightClass="text-sun"
+          highlightClass="text-sol"
           className="max-w-[16ch] font-display text-[3rem] leading-[0.98] font-extrabold uppercase sm:text-7xl lg:text-[6.5rem]"
         />
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm font-medium text-areia/75">

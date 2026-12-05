@@ -10,7 +10,7 @@ export function Differentials() {
       <div className="container-site grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SplitText id="diferenciais-titulo" text="Cuidado técnico em cada detalhe." className="h-section max-w-[12ch] text-balance" highlight={[3, 4, 5]} highlightClass="text-sun" />
+            <SplitText id="diferenciais-titulo" text="Cuidado técnico em cada detalhe." className="h-section max-w-[12ch] text-balance" highlight={[3, 4, 5]} highlightClass="text-sol" />
             <Reveal delay={0.2}>
               <motion.div
                 className="mt-12 w-24"

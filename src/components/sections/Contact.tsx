@@ -47,7 +47,7 @@ export function Contact() {
       <div className="absolute inset-0 -z-10 bg-noite/90" />
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <SplitText id="contato-titulo" text="Precisa de um serviço no seu sistema solar?" className="h-section max-w-[14ch] text-balance" highlight={[5, 6, 7]} highlightClass="text-sun" />
+          <SplitText id="contato-titulo" text="Precisa de um serviço no seu sistema solar?" className="h-section max-w-[14ch] text-balance" highlight={[5, 6, 7]} highlightClass="text-sol" />
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-areia/70">
               Conte para nós o que você precisa. Nossa equipe poderá entender sua necessidade e orientar os próximos

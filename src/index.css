@@ -70,12 +70,6 @@
   .h-card {
     @apply font-display font-bold tracking-[-0.005em];
   }
-  .text-sun {
-    background: linear-gradient(100deg, var(--color-amarelo), var(--color-sol) 70%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
