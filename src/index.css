@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+/* Identidade visual oficial — Sopa Solar (Proposta 01) */
+@theme {
+  --color-noite: #0f2a44; /* Azul noite */
+  --color-noite-950: #0a1d30;
+  --color-noite-900: #0c2238;
+  --color-noite-800: #14365a;
+  --color-noite-700: #1e4670;
+  --color-sol: #f5a623; /* Sol */
+  --color-sol-600: #d98c0f;
+  --color-sol-300: #f9c56f;
+  --color-areia: #fbf7ef; /* Areia */
+  --color-areia-200: #f3ecdd;
+  --color-areia-300: #e8dfcb;
+  --color-tinta: #3b4b5c;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-areia text-noite font-sans antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-sol text-noite;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sol);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.22em] uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-current opacity-60;
+  }
+  .h-display {
+    @apply text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] xs:text-5xl sm:text-6xl lg:text-[5.25rem];
+  }
+  .h-section {
+    @apply text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem];
+  }
+  /* Padrão de células fotovoltaicas, derivado do símbolo da marca */
+  .cells {
+    background-image:
+      linear-gradient(to right, currentColor 1px, transparent 1px),
+      linear-gradient(to bottom, currentColor 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@layer components {
+  .link {
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-out-expo hover:bg-[length:100%_1px] hover:text-areia;
+  }
+}
