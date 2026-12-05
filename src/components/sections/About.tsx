@@ -30,18 +30,6 @@ export function About() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.3}>
-            <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-areia-300 text-sm">
-              <div className="bg-areia p-5">
-                <dt className="text-sm text-tinta/70">O que fazemos</dt>
-                <dd className="h-card mt-2 text-lg leading-snug">Serviços técnicos em sistemas fotovoltaicos</dd>
-              </div>
-              <div className="bg-areia p-5">
-                <dt className="text-sm text-tinta/70">O que não fazemos</dt>
-                <dd className="h-card mt-2 text-lg leading-snug">Venda de placas, kits ou inversores</dd>
-              </div>
-            </dl>
-          </Reveal>
         </div>
 
         <div className="relative lg:col-span-6 lg:col-start-7">

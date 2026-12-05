@@ -2,7 +2,9 @@ import { ChevronLeft, ChevronRight, MapPin, Maximize2, X } from 'lucide-react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { projectCategories, projects, type Project, type ProjectCategory } from '../../data/projects'
+import { requestService } from '../../lib/events'
 import { stopScroll } from '../../lib/scroll'
+import { Button } from '../ui/Button'
 import { MediaSlot } from '../ui/MediaSlot'
 import { Reveal, SplitText } from '../ui/Reveal'
 
@@ -23,6 +25,7 @@ export function Projects() {
             <SplitText id="trabalhos-titulo" text="Nosso trabalho na prática." className="h-section max-w-[14ch] text-balance" highlight={[3]} highlightClass="text-sol-600" />
           </div>
 
+          {projects.length > 0 && (
           <Reveal delay={0.1}>
             <LayoutGroup>
               <div role="group" aria-label="Filtrar por categoria" className="-mx-5 flex gap-1 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
@@ -43,31 +46,44 @@ export function Projects() {
               </div>
             </LayoutGroup>
           </Reveal>
+          )}
         </header>
 
-        <ul className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">
-          <AnimatePresence initial={false}>
-            {list.map((p, i) => (
-              <motion.li
-                key={p.id}
-                className="mb-5 break-inside-avoid"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.6, ease, delay: i * 0.03 }}
-              >
-                <ProjectCard project={p} onOpen={() => setOpen(p)} />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </ul>
-
-        <Reveal className="mt-12 border-t border-noite/10 pt-6">
-          <p className="max-w-2xl text-sm leading-relaxed text-tinta/80">
-            Galeria preparada para receber os registros reais dos serviços executados pela Sopa Solar. Os blocos acima
-            são espaços reservados.
-          </p>
-        </Reveal>
+        {projects.length > 0 ? (
+          <ul className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            <AnimatePresence initial={false}>
+              {list.map((p, i) => (
+                <motion.li
+                  key={p.id}
+                  className="mb-5 break-inside-avoid"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.6, ease, delay: i * 0.03 }}
+                >
+                  <ProjectCard project={p} onOpen={() => setOpen(p)} />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        ) : (
+          <Reveal className="mt-14">
+            <div className="grid gap-10 rounded-[1.75rem] bg-white p-8 ring-1 ring-noite/5 sm:p-12 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <h3 className="h-card text-3xl uppercase sm:text-4xl">Registros dos nossos serviços em breve.</h3>
+                <p className="mt-4 max-w-xl leading-relaxed text-tinta">
+                  Em breve você poderá acompanhar aqui relocações, instalações, manutenções e padronizações realizadas
+                  pela nossa equipe. Enquanto isso, fale com a gente e conte o que o seu sistema precisa.
+                </p>
+              </div>
+              <div className="lg:col-span-4 lg:col-start-9 lg:justify-self-end">
+                <Button size="lg" onClick={() => requestService()}>
+                  Solicitar atendimento
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+        )}
       </div>
 
       <AnimatePresence>{open && <ProjectDialog project={open} onClose={() => setOpen(null)} />}</AnimatePresence>

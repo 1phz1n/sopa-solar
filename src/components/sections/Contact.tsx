@@ -3,7 +3,9 @@ import { useEffect, useId, useState, type FormEvent } from 'react'
 import { services, type ServiceId } from '../../data/content'
 import { site, whatsappLink } from '../../data/site'
 import { onServiceRequest } from '../../lib/events'
+import { images } from '../../data/assets'
 import { Button } from '../ui/Button'
+import { MediaSlot } from '../ui/MediaSlot'
 import { Reveal, SplitText } from '../ui/Reveal'
 
 const field =
@@ -41,7 +43,8 @@ export function Contact() {
 
   return (
     <section id="contato" aria-labelledby="contato-titulo" className="relative isolate overflow-hidden bg-noite py-24 text-areia sm:py-32 lg:py-40">
-      <div className="pointer-events-none absolute -bottom-1/2 left-1/2 -z-10 size-[60rem] -translate-x-1/2 rounded-full bg-sol/10 blur-3xl" />
+      <MediaSlot slot={images.contact} tone="dark" fill parallax={8} className="absolute! inset-0 -z-20" sizes="100vw" />
+      <div className="absolute inset-0 -z-10 bg-noite/90" />
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <SplitText id="contato-titulo" text="Precisa de um serviço no seu sistema solar?" className="h-section max-w-[14ch] text-balance" highlight={[5, 6, 7]} highlightClass="text-sun" />
@@ -62,7 +65,7 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-          <form onSubmit={submit} className="rounded-[1.75rem] bg-noite-900/60 p-6 ring-1 ring-areia/10 backdrop-blur sm:p-10" aria-describedby={`${uid}-hint`}>
+          <form onSubmit={submit} className="rounded-[1.75rem] bg-noite/80 p-6 ring-1 ring-areia/10 backdrop-blur sm:p-10" aria-describedby={`${uid}-hint`}>
             <h3 className="h-card text-2xl uppercase">Solicite seu atendimento</h3>
             <p id={`${uid}-hint`} className="mt-2 text-sm text-areia/55">
               Ao enviar, abriremos o WhatsApp com sua mensagem pronta.

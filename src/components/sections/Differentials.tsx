@@ -7,7 +7,6 @@ export function Differentials() {
   const reduce = useReducedMotion()
   return (
     <section aria-labelledby="diferenciais-titulo" className="relative isolate overflow-hidden bg-noite py-24 text-areia sm:py-32 lg:py-40">
-      <div className="cells pointer-events-none absolute inset-0 -z-10 text-areia opacity-[0.03]" />
       <div className="container-site grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">

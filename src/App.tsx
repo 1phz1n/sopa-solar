@@ -6,6 +6,7 @@ import { Faq } from './components/sections/Faq'
 import { Footer } from './components/sections/Footer'
 import { Header } from './components/sections/Header'
 import { Hero } from './components/sections/Hero'
+import { Maintenance } from './components/sections/Maintenance'
 import { Process } from './components/sections/Process'
 import { Projects } from './components/sections/Projects'
 import { Services } from './components/sections/Services'
@@ -31,6 +32,7 @@ export default function App() {
         <About />
         <Services />
         <Statement />
+        <Maintenance />
         <Differentials />
         <Projects />
         <Process />

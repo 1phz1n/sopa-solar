@@ -27,7 +27,7 @@ src/data/content.ts     serviços, diferenciais, etapas e FAQ
 src/data/projects.ts    galeria de trabalhos realizados
 src/data/assets.ts      registro das imagens (caminho, proporção, resolução)
 src/components/ui/      Button, Logo, MediaSlot (imagem + espaço reservado), Reveal/SplitText
-src/components/sections Header, Hero, About, Services, Statement, Differentials, Projects, Process, Contact, Faq, Footer
+src/components/sections Header, Hero, About, Services, Statement, Maintenance, Differentials, Projects, Process, Contact, Faq, Footer
 src/lib/scroll.ts       Lenis + GSAP ScrollTrigger, navegação por âncoras
 ```
 

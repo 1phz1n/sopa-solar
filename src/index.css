@@ -76,13 +76,6 @@
     background-clip: text;
     color: transparent;
   }
-  /* Padrão de células fotovoltaicas, derivado do símbolo da marca */
-  .cells {
-    background-image:
-      linear-gradient(to right, currentColor 1px, transparent 1px),
-      linear-gradient(to bottom, currentColor 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,7 +29,7 @@ export function Footer() {
             <p className="mt-6 text-sm font-medium text-sol">{site.slogan}</p>
           </div>
 
-          <FooterCol title="Navegação" className="lg:col-span-2 lg:col-start-6">
+          <FooterCol title="Navegação" className="lg:col-span-2 lg:col-start-5">
             {nav.map((n) => (
               <li key={n.id}>
                 <a
@@ -46,7 +46,7 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Serviços" className="lg:col-span-3">
+          <FooterCol title="Serviços" className="lg:col-span-3 lg:col-start-7">
             {services.map((s) => (
               <li key={s.id}>
                 <button type="button" onClick={() => requestService(s.id)} className="link text-left">
@@ -56,7 +56,7 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Contato" className="lg:col-span-3">
+          <FooterCol title="Contato" className="lg:col-span-3 lg:col-start-10">
             {visible.length === 0 && (
               <li>
                 <button type="button" onClick={() => requestService()} className="link text-left">
@@ -86,7 +86,7 @@ export function Footer() {
 
         <div className="mt-20 flex flex-col gap-6 border-t border-areia/10 pt-8 text-xs text-areia/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} Sopa Solar. Serviços técnicos para sistemas fotovoltaicos. Não comercializamos placas, kits ou inversores.
+            © {year} Sopa Solar. Serviços e manutenção em sistemas fotovoltaicos.
           </p>
           <button type="button" onClick={() => scrollToId('inicio')} className="group inline-flex items-center gap-2 self-start transition-colors hover:text-areia sm:self-auto">
             Voltar ao topo

@@ -107,9 +107,6 @@ function Split({ service }: { service: Service }) {
   return (
     <article id={`servico-${service.id}`} className="grid gap-10 border-t border-noite/10 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10">
       <Reveal className="lg:col-span-5 lg:pb-10">
-        <p className="mb-6 hidden font-display text-[10rem] leading-none font-extrabold text-areia-300 lg:block" aria-hidden>
-          {service.number}
-        </p>
         <Body service={service} large />
       </Reveal>
       <ClipImage service={service} className="lg:col-span-5 lg:col-start-8" />

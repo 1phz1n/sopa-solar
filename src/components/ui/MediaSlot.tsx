@@ -37,7 +37,7 @@ export function MediaSlot({ slot, className = '', tone = 'light', parallax = 0, 
       className={`group/media relative isolate overflow-hidden ${dark ? 'bg-noite-800 text-areia' : 'bg-areia-200 text-noite'} ${className}`}
       style={fill ? undefined : { aspectRatio: aspect(slot.ratio) }}
     >
-      {state !== 'ok' && <Placeholder slot={slot} dark={dark} compact={compact} hidden={state === 'loading'} />}
+      {state !== 'ok' && <Placeholder slot={slot} compact={compact} hidden={state === 'loading'} />}
       <motion.div
         className="absolute inset-0"
         style={useParallax ? { y, scale: 1 + (parallax * 2.2) / 100 } : undefined}
@@ -62,22 +62,16 @@ export function MediaSlot({ slot, className = '', tone = 'light', parallax = 0, 
   )
 }
 
-function Placeholder({ slot, dark, compact, hidden }: { slot: ImageSlot; dark: boolean; compact?: boolean; hidden: boolean }) {
+/** Em produção é apenas um bloco neutro; em desenvolvimento mostra o arquivo esperado. */
+function Placeholder({ slot, compact, hidden }: { slot: ImageSlot; compact?: boolean; hidden: boolean }) {
   const file = slot.src.split('/assets/')[1]
+  if (!import.meta.env.DEV) return null
   return (
     <div
       className={`absolute inset-0 flex flex-col justify-end transition-opacity duration-500 ${hidden ? 'opacity-0' : 'opacity-100'}`}
       role="img"
       aria-label={`Espaço reservado para fotografia: ${slot.alt}`}
     >
-      <div className={`cells absolute inset-0 ${dark ? 'opacity-[0.07]' : 'opacity-[0.06]'}`} />
-      <div
-        className={`absolute inset-0 ${
-          dark
-            ? 'bg-[radial-gradient(ellipse_at_70%_20%,rgba(255,122,0,0.16),transparent_60%)]'
-            : 'bg-[radial-gradient(ellipse_at_70%_20%,rgba(255,170,40,0.2),transparent_60%)]'
-        }`}
-      />
       <div className={`relative ${compact ? 'p-3' : 'p-5 sm:p-6'}`}>
         <div className="flex items-center gap-2 text-xs font-medium opacity-60">
           <ImageIcon className="size-3.5" strokeWidth={1.75} aria-hidden />

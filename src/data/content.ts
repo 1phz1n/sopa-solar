@@ -22,8 +22,8 @@ export const services: Service[] = [
     image: {
       src: '/assets/services/relocacao.jpg',
       ratio: '16:9',
-      size: '2400 × 1350 px',
-      alt: 'Relocação de módulos fotovoltaicos',
+      size: '2000 × 1125 px',
+      alt: 'Técnico movimentando um módulo fotovoltaico no telhado',
       brief: 'Desmontagem ou reinstalação de módulos em telhado',
     },
   },
@@ -38,7 +38,7 @@ export const services: Service[] = [
       src: '/assets/services/instalacao.jpg',
       ratio: '4:5',
       size: '1600 × 2000 px',
-      alt: 'Instalação de sistema fotovoltaico',
+      alt: 'Técnicos instalando módulos fotovoltaicos',
       brief: 'Técnicos fixando estrutura ou módulos durante uma instalação',
     },
   },
@@ -53,7 +53,7 @@ export const services: Service[] = [
       src: '/assets/services/manutencao.jpg',
       ratio: '4:3',
       size: '2000 × 1500 px',
-      alt: 'Manutenção de sistema fotovoltaico',
+      alt: 'Técnicos inspecionando módulos fotovoltaicos',
       brief: 'Técnico realizando inspeção ou medição em inversor ou módulos',
     },
   },
@@ -66,9 +66,9 @@ export const services: Service[] = [
       'Adequação, organização e padronização de instalações elétricas e componentes de sistemas fotovoltaicos, conforme requisitos técnicos aplicáveis.',
     image: {
       src: '/assets/services/padronizacao.jpg',
-      ratio: '4:5',
-      size: '1600 × 2000 px',
-      alt: 'Instalação elétrica fotovoltaica padronizada',
+      ratio: '4:3',
+      size: '1800 × 1350 px',
+      alt: 'Técnicos realizando medições em inversor e cabeamento',
       brief: 'Quadro, string box ou cabeamento organizado e identificado',
     },
   },
@@ -83,7 +83,7 @@ export const services: Service[] = [
       src: '/assets/services/adequacao.jpg',
       ratio: '16:9',
       size: '2400 × 1350 px',
-      alt: 'Avaliação técnica de instalação fotovoltaica existente',
+      alt: 'Técnico avaliando uma instalação fotovoltaica em telhado',
       brief: 'Avaliação de uma instalação existente / execução de ajustes',
     },
   },
@@ -105,6 +105,25 @@ export const pillars = [
   {
     title: 'Soluções para sistemas existentes',
     text: 'Nosso foco é a estrutura que você já possui: relocar, manter, padronizar e adequar o sistema em que você investiu.',
+  },
+] as const
+
+export const maintenanceReasons = [
+  {
+    title: 'Mais geração de energia',
+    text: 'Poeira, sujeira e folhas sobre os módulos diminuem a luz captada e, com isso, a energia produzida pelo sistema.',
+  },
+  {
+    title: 'Componentes preservados',
+    text: 'Sol, chuva e variações de temperatura desgastam cabos, conexões e estruturas. O acompanhamento periódico ajuda a preservar cada parte do sistema.',
+  },
+  {
+    title: 'Mais segurança',
+    text: 'Inspeções identificam conexões soltas, aquecimentos e falhas elétricas antes que se tornem problemas maiores.',
+  },
+  {
+    title: 'Investimento protegido',
+    text: 'Um sistema bem cuidado continua entregando o resultado esperado ao longo dos anos de uso.',
   },
 ] as const
 

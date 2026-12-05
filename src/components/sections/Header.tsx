@@ -134,7 +134,6 @@ export function Header() {
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.7, ease }}
           >
-            <div className="cells pointer-events-none absolute inset-0 text-areia opacity-[0.04]" />
             <nav aria-label="Menu móvel" className="container-site relative flex flex-1 flex-col justify-center pt-20">
               <ul className="space-y-1">
                 {nav.map((n, i) => (

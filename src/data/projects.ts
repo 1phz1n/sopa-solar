@@ -51,7 +51,7 @@ const template: Array<Pick<Project, 'category' | 'layout'> & { ratio: ImageSlot[
   { category: 'Relocação', layout: 'wide', ratio: '16:10', size: '2400 × 1500 px' },
 ]
 
-export const projects: Project[] = template.map((t, i) => {
+const allSlots: Project[] = template.map((t, i) => {
   const id = `trabalho-${String(i + 1).padStart(2, '0')}`
   return {
     id,
@@ -64,3 +64,7 @@ export const projects: Project[] = template.map((t, i) => {
     gallery: extras(id),
   }
 })
+
+/** Somente trabalhos com título preenchido aparecem no site. */
+export const projects: Project[] = allSlots.filter((p) => p.title.trim() !== '')
+export const projectSlots = allSlots

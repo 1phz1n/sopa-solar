@@ -14,7 +14,7 @@ export const site = {
     'Da relocação à manutenção, é sopa.',
   ],
   summary:
-    'Prestação de serviços técnicos para sistemas de energia solar fotovoltaica. Não comercializamos placas, kits ou inversores: cuidamos do sistema que você já possui e executamos instalações técnicas.',
+    'Serviços técnicos e manutenção para sistemas de energia solar fotovoltaica. Cuidamos do sistema que você já possui e executamos instalações com projeto e homologação.',
   contact: {
     /** Somente dígitos, com DDI e DDD. Ex.: 5511999999999 */
     whatsapp: '',

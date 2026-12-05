@@ -1,11 +1,9 @@
 # Materiais pendentes da Sopa Solar
 
-Este documento lista **todas as imagens que o site espera receber**. Enquanto um arquivo não existir,
-o site exibe automaticamente um espaço reservado com a proporção correta, o nome do arquivo e a resolução
-recomendada. Basta salvar a foto no caminho indicado. Nenhuma alteração de código é necessária.
+Este documento lista as imagens do site e os materiais que ainda faltam. Em modo de desenvolvimento, um
+arquivo ausente aparece como espaço reservado com a proporção correta e o nome esperado.
 
-> ⚠️ Use apenas fotografias reais da Sopa Solar (ou com licença de uso). Fotos de banco de imagens não devem
-> ser apresentadas como serviços executados pela empresa, especialmente na seção **Trabalhos realizados**.
+> ⚠️ Na seção **Trabalhos realizados** use somente fotos reais de serviços da Sopa Solar.
 
 ## Recomendações gerais
 
@@ -24,33 +22,31 @@ recomendada. Basta salvar a foto no caminho indicado. Nenhuma alteração de có
 | `public/assets/logo/SopaSolar_simbolo*.svg` / `.png` | Símbolo (favicon e elementos gráficos) |
 | `public/og-image.jpg` | Imagem de compartilhamento (1200 × 630), gerada a partir da logo oficial |
 
-## Banners: `public/assets/banners/`
+## Fotografias atuais (banco de imagens)
 
-| Arquivo | Proporção | Resolução | Conteúdo sugerido |
+As fotos abaixo vêm do [Pexels](https://www.pexels.com/license/), com licença gratuita para uso comercial
+e sem exigência de atribuição. São imagens ilustrativas de energia solar e **não** mostram serviços da Sopa Solar.
+Para trocar por uma foto própria, basta substituir o arquivo mantendo o mesmo nome.
+
+| Arquivo | Onde aparece | Proporção exibida | Foto original no Pexels |
 | --- | --- | --- | --- |
-| `hero.jpg` | 4:5 | 1600 × 2000 px | Placas solares instaladas em telhado, foto ampla e bem iluminada (imagem principal do topo) |
-| `hero-detalhe.jpg` | 1:1 | 1000 × 1000 px | Detalhe técnico: inversor, string box ou conectores organizados |
+| `banners/hero.jpg` | Topo do site (fundo) | tela inteira | [18306343](https://www.pexels.com/photo/black-solar-panels-18306343/) |
+| `banners/faixa.jpg` | Faixa do slogan (fundo) | tela inteira | [15751136](https://www.pexels.com/photo/close-up-of-solar-panels-15751136/) |
+| `banners/contato.jpg` | Seção de contato (fundo) | tela inteira | [9875680](https://www.pexels.com/photo/industry-house-roof-technology-9875680/) |
+| `about/institucional.jpg` | Sobre nós | 4:5 | [8853505](https://www.pexels.com/photo/maintenance-man-standing-beside-a-solar-panel-8853505/) |
+| `about/detalhe.jpg` | Sobre nós (detalhe) | 3:2 | [8853502](https://www.pexels.com/photo/solar-technician-installing-solar-panel-8853502/) |
+| `services/relocacao.jpg` | Serviço 01 | 16:9 | [6040783](https://www.pexels.com/photo/man-installing-solar-panels-6040783/) |
+| `services/instalacao.jpg` | Serviço 02 | 4:5 | [8853507](https://www.pexels.com/photo/solar-technician-installing-solar-panel-8853507/) |
+| `services/manutencao.jpg` | Serviço 03 | 4:3 | [14614021](https://www.pexels.com/photo/men-working-on-pv-panels-14614021/) |
+| `services/padronizacao.jpg` | Serviço 04 | 4:3 | [11645013](https://www.pexels.com/photo/construction-workers-at-work-11645013/) |
+| `services/adequacao.jpg` | Serviço 05 | 16:9 | [6961110](https://www.pexels.com/photo/solar-technician-installing-solar-panels-6961110/) |
+| `maintenance/manutencao-em-dia.jpg` | Manutenção em dia | 4:5 | [14614266](https://www.pexels.com/photo/men-working-with-solar-panels-14614266/) |
 
-## Sobre nós: `public/assets/about/`
-
-| Arquivo | Proporção | Resolução | Conteúdo sugerido |
-| --- | --- | --- | --- |
-| `institucional.jpg` | 4:5 | 1600 × 2000 px | Equipe ou técnico da Sopa Solar trabalhando em uma instalação |
-| `detalhe.jpg` | 3:2 | 1500 × 1000 px | Close de mãos/ferramentas durante um serviço técnico |
-
-## Serviços: `public/assets/services/`
-
-| Arquivo | Serviço | Proporção | Resolução | Conteúdo sugerido |
-| --- | --- | --- | --- | --- |
-| `relocacao.jpg` | 01 · Relocação de placas | 16:9 | 2400 × 1350 px | Desmontagem ou reinstalação de módulos em telhado |
-| `instalacao.jpg` | 02 · Instalação com projeto e homologação | 4:5 | 1600 × 2000 px | Técnicos fixando estrutura ou módulos |
-| `manutencao.jpg` | 03 · Manutenção | 4:3 | 2000 × 1500 px | Inspeção ou medição em inversor ou módulos |
-| `padronizacao.jpg` | 04 · Padronização | 4:5 | 1600 × 2000 px | Quadro, string box ou cabeamento organizado e identificado |
-| `adequacao.jpg` | 05 · Adequação e regularização | 16:9 | 2400 × 1350 px | Avaliação de uma instalação existente / execução de ajustes |
+Recomendação para fotos próprias: JPG, qualidade 75 a 80%, até 400 KB, largura entre 1600 e 2400 px.
 
 ## Trabalhos realizados: `public/assets/projects/<trabalho>/`
 
-A galeria tem 6 espaços preparados (`trabalho-01` a `trabalho-06`). Cada trabalho usa uma pasta própria:
+A galeria fica oculta (com uma mensagem de "em breve") até que pelo menos um trabalho tenha título preenchido. Há 6 espaços preparados (`trabalho-01` a `trabalho-06`). Cada trabalho usa uma pasta própria:
 
 | Arquivo | Proporção | Resolução |
 | --- | --- | --- |
