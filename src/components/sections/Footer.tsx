@@ -24,7 +24,7 @@ export function Footer() {
       <div className="container-site pt-20 pb-10 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo className="h-10 w-auto" />
+            <Logo className="h-14 w-auto" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-areia/60">{site.summary}</p>
             <p className="mt-6 text-sm font-medium text-sol">{site.slogan}</p>
           </div>
@@ -103,7 +103,7 @@ export function Footer() {
 function FooterCol({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="text-xs font-medium tracking-[0.2em] text-areia/40 uppercase">{title}</h2>
+      <h2 className="h-card text-lg text-areia uppercase">{title}</h2>
       <ul className="mt-6 space-y-3 text-sm text-areia/75">{children}</ul>
     </div>
   )

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { steps } from '../../data/content'
 import { gsap, prefersReducedMotion } from '../../lib/scroll'
-import { Reveal, SplitText } from '../ui/Reveal'
+import { SplitText } from '../ui/Reveal'
 
 export function Process() {
   const root = useRef<HTMLElement>(null)
@@ -26,7 +26,7 @@ export function Process() {
             { scale: 0.4, backgroundColor: '#e8dfcb' },
             {
               scale: 1,
-              backgroundColor: '#f5a623',
+              backgroundColor: '#ff7a00',
               ease: 'back.out(2)',
               duration: 0.6,
               scrollTrigger: { trigger: el, start: axis === 'scaleX' ? 'top 65%' : 'top 70%', toggleActions: 'play none none reverse' },
@@ -52,10 +52,7 @@ export function Process() {
     <section ref={root} aria-labelledby="processo-titulo" className="relative bg-white py-24 sm:py-32 lg:py-40">
       <div className="container-site">
         <div className="max-w-3xl">
-          <Reveal>
-            <p className="eyebrow text-tinta">Como funciona</p>
-          </Reveal>
-          <SplitText id="processo-titulo" text="Do primeiro contato à solução." className="h-section mt-6 text-balance" highlight={[4]} />
+          <SplitText id="processo-titulo" text="Do primeiro contato à solução." className="h-section text-balance" highlight={[4]} highlightClass="text-sol-600" />
         </div>
 
         <ol data-steps className="relative mt-16 grid gap-12 pl-12 lg:mt-24 lg:grid-cols-4 lg:gap-8 lg:pt-14 lg:pl-0">
@@ -73,10 +70,10 @@ export function Process() {
               >
                 <span className="size-2 rounded-full bg-white" />
               </span>
-              <p data-step-text className="text-sm font-medium text-sol-600 tabular-nums">
-                Etapa 0{i + 1}
+              <p data-step-text className="font-display text-5xl font-extrabold text-areia-300 tabular-nums" aria-hidden>
+                0{i + 1}
               </p>
-              <h3 data-step-text className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">
+              <h3 data-step-text className="h-card mt-2 text-2xl leading-[1.05] uppercase sm:text-3xl">
                 {s.title}
               </h3>
               <p data-step-text className="mt-3 max-w-xs leading-relaxed text-tinta">

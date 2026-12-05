@@ -69,9 +69,9 @@ export function Header() {
                 go('inicio')
               }}
               className="relative z-10 shrink-0"
-              aria-label="Sopa Solar — início"
+              aria-label="Sopa Solar, ir para o início"
             >
-              <Logo className="h-8 w-auto lg:h-9" />
+              <Logo className="h-10 w-auto lg:h-12" />
             </a>
 
             <nav aria-label="Principal" className="hidden lg:block">
@@ -145,7 +145,7 @@ export function Header() {
                         e.preventDefault()
                         go(n.id)
                       }}
-                      className="flex items-baseline gap-4 py-2 text-[2rem] leading-tight font-semibold tracking-tight xs:text-4xl"
+                      className="flex items-baseline gap-4 py-2 font-display text-[2.4rem] leading-tight font-bold uppercase xs:text-5xl"
                       initial={{ y: '100%' }}
                       animate={{ y: 0 }}
                       exit={{ y: '100%' }}

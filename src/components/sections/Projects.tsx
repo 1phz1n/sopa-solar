@@ -20,10 +20,7 @@ export function Projects() {
       <div className="container-site">
         <header className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <Reveal>
-              <p className="eyebrow text-tinta">Trabalhos realizados</p>
-            </Reveal>
-            <SplitText id="trabalhos-titulo" text="Nosso trabalho na prática." className="h-section mt-6 max-w-[14ch] text-balance" highlight={[3]} />
+            <SplitText id="trabalhos-titulo" text="Nosso trabalho na prática." className="h-section max-w-[14ch] text-balance" highlight={[3]} highlightClass="text-sol-600" />
           </div>
 
           <Reveal delay={0.1}>
@@ -79,7 +76,7 @@ export function Projects() {
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const title = project.title || `${project.category} — trabalho a publicar`
+  const title = project.title || `${project.category}: trabalho a publicar`
   return (
     <button
       type="button"
@@ -98,7 +95,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       </div>
       <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
         <div>
-          <h3 className="font-semibold tracking-tight">{title}</h3>
+          <h3 className="h-card text-xl uppercase">{title}</h3>
           <p className="mt-1 line-clamp-2 text-sm text-tinta/80">{project.description || 'Descrição do serviço a ser adicionada.'}</p>
         </div>
         {project.location && (
@@ -116,7 +113,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
   const all = [project.cover, ...project.gallery]
   const [index, setIndex] = useState(0)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const title = project.title || `${project.category} — trabalho a publicar`
+  const title = project.title || `${project.category}: trabalho a publicar`
 
   useEffect(() => {
     stopScroll(true)
@@ -183,8 +180,8 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
 
         <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="eyebrow text-tinta">{project.category}</p>
-            <h3 id="dialog-title" className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+            <span className="inline-block rounded-full bg-noite px-3 py-1 text-xs font-medium text-areia">{project.category}</span>
+            <h3 id="dialog-title" className="h-card mt-4 text-3xl uppercase sm:text-4xl">
               {title}
             </h3>
             {project.location && (

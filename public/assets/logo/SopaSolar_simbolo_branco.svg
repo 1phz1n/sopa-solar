@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="461" viewBox="4 6 112 92"><defs><clipPath id="c8"><path d="M16 80 A44 44 0 0 1 104 80 Z"/></clipPath></defs><path d="M16 80 A44 44 0 0 1 104 80 Z" fill="#F5A623"/><g clip-path="url(#c8)" stroke="#0F2A44" stroke-width="3.5"><path d="M46 30 V80 M74 30 V80 M10 58 H110"/></g><g stroke="#F5A623" stroke-width="6" stroke-linecap="round"><path d="M60 26 V14 M97 43 L105 35 M23 43 L15 35"/></g><path d="M8 92 H112" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-4 -10 128 128">
+<defs><linearGradient id="gbranco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
+<clipPath id="pbranco"><path d="M14 64 A46 46 0 0 0 106 64 Z"/></clipPath></defs>
+<path d="M14 56 A46 46 0 0 1 106 56 Z" fill="url(#gbranco)"/>
+<path d="M9.6 39.6 L1.0 36.8 M28.8 13.1 L23.6 5.8 M60.0 3.0 L60.0 -6.0 M91.2 13.1 L96.4 5.8 M110.4 39.6 L119.0 36.8 " stroke="#FF7A00" stroke-width="6" stroke-linecap="round"/>
+<path d="M14 64 A46 46 0 0 0 106 64 Z" fill="#FFFFFF"/>
+<g clip-path="url(#pbranco)" stroke="#10243D" stroke-width="3.2" fill="none"><path d="M30 64 L20 112 M45 64 L40 112 M60 64 V112 M75 64 L80 112 M90 64 L100 112 M0 78 H120 M0 93 H120"/></g>
+</svg>

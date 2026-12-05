@@ -1,8 +1,8 @@
-# Materiais pendentes — Sopa Solar
+# Materiais pendentes da Sopa Solar
 
 Este documento lista **todas as imagens que o site espera receber**. Enquanto um arquivo não existir,
 o site exibe automaticamente um espaço reservado com a proporção correta, o nome do arquivo e a resolução
-recomendada. Basta salvar a foto no caminho indicado — nenhuma alteração de código é necessária.
+recomendada. Basta salvar a foto no caminho indicado. Nenhuma alteração de código é necessária.
 
 > ⚠️ Use apenas fotografias reais da Sopa Solar (ou com licença de uso). Fotos de banco de imagens não devem
 > ser apresentadas como serviços executados pela empresa, especialmente na seção **Trabalhos realizados**.
@@ -18,28 +18,27 @@ recomendada. Basta salvar a foto no caminho indicado — nenhuma alteração de 
 
 | Arquivo | Uso |
 | --- | --- |
-| `public/assets/logo/SopaSolar_logo_horizontal_branco.png` | Original — base da versão web do cabeçalho e rodapé |
-| `public/assets/logo/SopaSolar_logo_horizontal_escuro.png` | Original — logo para fundo claro |
-| `public/assets/logo/sopa-solar-horizontal-*@web.png` | Versões redimensionadas (640 px) dos originais, sem alteração de proporção |
-| `public/assets/logo/SopaSolar_simbolo_*.svg` / `.png` | Símbolo (favicon, elementos gráficos) |
-| `public/assets/logo/SopaSolar_logo_vertical_*`, `SopaSolar_logotipo_*` | Disponíveis para usos futuros |
+| `public/assets/logo/SopaSolar_logo_horizontal.png` | Logo oficial (versão 2) para fundos claros |
+| `public/assets/logo/SopaSolar_logo_horizontal_branco.png` | Logo oficial (versão 2) para fundos escuros |
+| `public/assets/logo/sopa-solar-horizontal*@web.png` | Versões redimensionadas (720 px) dos originais, sem alteração de proporção |
+| `public/assets/logo/SopaSolar_simbolo*.svg` / `.png` | Símbolo (favicon e elementos gráficos) |
 | `public/og-image.jpg` | Imagem de compartilhamento (1200 × 630), gerada a partir da logo oficial |
 
-## Banners — `public/assets/banners/`
+## Banners: `public/assets/banners/`
 
 | Arquivo | Proporção | Resolução | Conteúdo sugerido |
 | --- | --- | --- | --- |
 | `hero.jpg` | 4:5 | 1600 × 2000 px | Placas solares instaladas em telhado, foto ampla e bem iluminada (imagem principal do topo) |
 | `hero-detalhe.jpg` | 1:1 | 1000 × 1000 px | Detalhe técnico: inversor, string box ou conectores organizados |
 
-## Sobre nós — `public/assets/about/`
+## Sobre nós: `public/assets/about/`
 
 | Arquivo | Proporção | Resolução | Conteúdo sugerido |
 | --- | --- | --- | --- |
 | `institucional.jpg` | 4:5 | 1600 × 2000 px | Equipe ou técnico da Sopa Solar trabalhando em uma instalação |
 | `detalhe.jpg` | 3:2 | 1500 × 1000 px | Close de mãos/ferramentas durante um serviço técnico |
 
-## Serviços — `public/assets/services/`
+## Serviços: `public/assets/services/`
 
 | Arquivo | Serviço | Proporção | Resolução | Conteúdo sugerido |
 | --- | --- | --- | --- | --- |
@@ -49,7 +48,7 @@ recomendada. Basta salvar a foto no caminho indicado — nenhuma alteração de 
 | `padronizacao.jpg` | 04 · Padronização | 4:5 | 1600 × 2000 px | Quadro, string box ou cabeamento organizado e identificado |
 | `adequacao.jpg` | 05 · Adequação e regularização | 16:9 | 2400 × 1350 px | Avaliação de uma instalação existente / execução de ajustes |
 
-## Trabalhos realizados — `public/assets/projects/<trabalho>/`
+## Trabalhos realizados: `public/assets/projects/<trabalho>/`
 
 A galeria tem 6 espaços preparados (`trabalho-01` a `trabalho-06`). Cada trabalho usa uma pasta própria:
 
@@ -76,11 +75,11 @@ Para cada trabalho, informe também (em `src/data/projects.ts`):
 
 Para adicionar ou remover trabalhos, edite a lista `template` no mesmo arquivo.
 
-## Informações de contato pendentes — `src/data/site.ts`
+## Informações de contato pendentes: `src/data/site.ts`
 
 | Campo | Exemplo de formato |
 | --- | --- |
-| `whatsapp` | `5511999999999` (DDI + DDD + número, só dígitos) — ativa todos os botões de WhatsApp |
+| `whatsapp` | `5511999999999` (DDI + DDD + número, só dígitos). Ativa todos os botões de WhatsApp |
 | `whatsappDisplay` | `(11) 99999-9999` |
 | `instagram` | `sopasolar` (sem @) |
 | `email` | `contato@...` |

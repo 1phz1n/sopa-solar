@@ -74,20 +74,22 @@ function Placeholder({ slot, dark, compact, hidden }: { slot: ImageSlot; dark: b
       <div
         className={`absolute inset-0 ${
           dark
-            ? 'bg-[radial-gradient(ellipse_at_70%_20%,rgba(245,166,35,0.14),transparent_60%)]'
-            : 'bg-[radial-gradient(ellipse_at_70%_20%,rgba(245,166,35,0.18),transparent_60%)]'
+            ? 'bg-[radial-gradient(ellipse_at_70%_20%,rgba(255,122,0,0.16),transparent_60%)]'
+            : 'bg-[radial-gradient(ellipse_at_70%_20%,rgba(255,170,40,0.2),transparent_60%)]'
         }`}
       />
       <div className={`relative ${compact ? 'p-3' : 'p-5 sm:p-6'}`}>
-        <div className="flex items-center gap-2 text-[0.65rem] font-medium tracking-[0.18em] uppercase opacity-60">
+        <div className="flex items-center gap-2 text-xs font-medium opacity-60">
           <ImageIcon className="size-3.5" strokeWidth={1.75} aria-hidden />
-          {compact ? slot.ratio : `Fotografia · ${slot.ratio}`}
+          {compact ? slot.ratio : `Fotografia ${slot.ratio}`}
         </div>
         {!compact && (
           <>
             <p className="mt-2 max-w-xs text-sm leading-snug font-medium opacity-80">{slot.brief}</p>
             <p className="mt-2 font-mono text-[0.68rem] break-all opacity-50">
-              {file} · {slot.size}
+              {file}
+              <br />
+              {slot.size}
             </p>
           </>
         )}

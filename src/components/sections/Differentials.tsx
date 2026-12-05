@@ -11,10 +11,7 @@ export function Differentials() {
       <div className="container-site grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <Reveal>
-              <p className="eyebrow text-sol">Diferenciais</p>
-            </Reveal>
-            <SplitText id="diferenciais-titulo" text="Cuidado técnico em cada detalhe." className="h-section mt-6 max-w-[12ch] text-balance" highlight={[3, 4, 5]} />
+            <SplitText id="diferenciais-titulo" text="Cuidado técnico em cada detalhe." className="h-section max-w-[12ch] text-balance" highlight={[3, 4, 5]} highlightClass="text-sun" />
             <Reveal delay={0.2}>
               <motion.div
                 className="mt-12 w-24"
@@ -31,8 +28,8 @@ export function Differentials() {
           {pillars.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 0.08} className="group relative bg-noite p-8 sm:p-10 lg:min-h-[22rem]">
               <span className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-sol transition-transform duration-700 ease-out-expo group-hover:scale-x-100" />
-              <span className="text-sm font-medium text-sol tabular-nums">0{i + 1}</span>
-              <h3 className="mt-14 text-2xl font-semibold tracking-tight sm:mt-20 lg:mt-28">{p.title}</h3>
+              <span className="font-display text-2xl font-bold text-sol tabular-nums" aria-hidden>0{i + 1}</span>
+              <h3 className="h-card mt-14 text-3xl leading-[1.05] uppercase sm:mt-20 lg:mt-24">{p.title}</h3>
               <p className="mt-4 leading-relaxed text-areia/65">{p.text}</p>
             </Reveal>
           ))}

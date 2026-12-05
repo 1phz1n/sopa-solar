@@ -1,4 +1,4 @@
-# Sopa Solar — site institucional
+# Sopa Solar, site institucional
 
 Site institucional da **Sopa Solar**, empresa de serviços técnicos para sistemas fotovoltaicos
 (relocação, instalação com projeto e homologação, manutenção, padronização e adequação).
@@ -7,7 +7,7 @@ Site institucional da **Sopa Solar**, empresa de serviços técnicos para sistem
 
 ## Tecnologias
 
-React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion (Framer Motion) · GSAP + ScrollTrigger · Lenis · Lucide React · Poppins (fonte oficial da marca)
+React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion (Framer Motion) · GSAP + ScrollTrigger · Lenis · Lucide React · Roboto Condensed (títulos) e Roboto (textos)
 
 ## Como rodar
 
@@ -31,20 +31,23 @@ src/components/sections Header, Hero, About, Services, Statement, Differentials,
 src/lib/scroll.ts       Lenis + GSAP ScrollTrigger, navegação por âncoras
 ```
 
-## Identidade visual
+## Identidade visual (logo versão 2)
 
-| Cor | Hex |
-| --- | --- |
-| Azul noite | `#0F2A44` |
-| Sol | `#F5A623` |
-| Areia | `#FBF7EF` |
+| Cor | Hex | Uso |
+| --- | --- | --- |
+| Azul profundo | `#10243D` | Fundos escuros, textos |
+| Azul da marca | `#284A70` | "SOPA" no logo, apoio |
+| Laranja | `#FF7A00` | "SOLAR" no logo, botões e destaques |
+| Amarelo | `#FFD23F` | Início do degradê do sol |
+| Areia | `#FBF7EF` | Fundo claro |
 
-Fonte: Poppins. As logos em `public/assets/logo/` são os arquivos oficiais, sem alterações de proporção.
+Tipografia no estilo forte e condensado do logo: Roboto Condensed nos títulos e Roboto nos textos.
+As logos em `public/assets/logo/` são os arquivos oficiais da versão 2, sem alterações de proporção.
 
 ## Imagens e conteúdo pendentes
 
 Veja **[ASSETS.md](./ASSETS.md)**. Todas as fotos ainda não enviadas aparecem como espaços reservados com
-proporção e nome de arquivo corretos — basta salvar a imagem no caminho indicado.
+proporção e nome de arquivo corretos. Basta salvar a imagem no caminho indicado.
 
 ## WhatsApp
 

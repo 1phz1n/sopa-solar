@@ -13,10 +13,7 @@ export function Faq() {
     <section aria-labelledby="faq-titulo" className="bg-areia py-24 sm:py-32 lg:py-40">
       <div className="container-site grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Reveal>
-            <p className="eyebrow text-tinta">Perguntas frequentes</p>
-          </Reveal>
-          <SplitText id="faq-titulo" text="Dúvidas comuns." className="h-section mt-6" highlight={[1]} />
+          <SplitText id="faq-titulo" text="Perguntas frequentes." className="h-section" highlight={[1]} highlightClass="text-sol-600" />
         </div>
         <ul className="divide-y divide-noite/10 border-y border-noite/10 lg:col-span-7 lg:col-start-6">
           {faq.map((item, i) => {

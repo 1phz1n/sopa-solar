@@ -14,32 +14,29 @@ export function Services() {
       <div className="container-site">
         <header className="grid gap-8 border-b border-noite/10 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Reveal>
-              <p className="eyebrow text-tinta">Serviços</p>
-            </Reveal>
-            <SplitText id="servicos-titulo" text="Soluções técnicas para cada necessidade." className="h-section mt-6 max-w-[15ch] text-balance" highlight={[3, 4]} />
+            <SplitText id="servicos-titulo" text="Soluções técnicas para cada necessidade." className="h-section max-w-[15ch] text-balance" highlight={[3, 4]} highlightClass="text-sol-600" />
           </div>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
             <p className="leading-relaxed text-tinta">
-              Cinco frentes de atuação, todas voltadas à execução técnica em sistemas fotovoltaicos — para quem já tem um
+              Cinco frentes de atuação, todas voltadas à execução técnica em sistemas fotovoltaicos. Para quem já tem um
               sistema instalado ou precisa de uma instalação com projeto.
             </p>
           </Reveal>
         </header>
 
-        {/* 01 — destaque horizontal */}
+        {/* 01: destaque horizontal */}
         <Feature service={first} />
 
-        {/* 02 + 03 — composição assimétrica */}
+        {/* 02 e 03: composição assimétrica */}
         <div className="grid gap-16 border-t border-noite/10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10">
           <Stacked service={second} className="lg:col-span-5" />
           <Stacked service={third} className="lg:col-span-6 lg:col-start-7 lg:pt-40" />
         </div>
 
-        {/* 04 — imagem à direita, texto à esquerda */}
+        {/* 04: imagem à direita, texto à esquerda */}
         <Split service={fourth} />
 
-        {/* 05 — destaque horizontal invertido */}
+        {/* 05: destaque horizontal invertido */}
         <Feature service={fifth} reverse />
       </div>
     </section>
@@ -48,10 +45,8 @@ export function Services() {
 
 function Number({ n }: { n: string }) {
   return (
-    <span className="flex items-center gap-3 text-sm font-medium text-tinta tabular-nums">
-      <span className="text-sol-600">{n}</span>
-      <span className="h-px w-10 bg-noite/20" aria-hidden />
-      <span className="text-tinta/60">05</span>
+    <span className="font-display text-2xl font-bold text-sol-600 tabular-nums" aria-hidden>
+      {n}
     </span>
   )
 }
@@ -60,7 +55,7 @@ function Body({ service, large }: { service: Service; large?: boolean }) {
   return (
     <>
       <Number n={service.number} />
-      <h3 className={`mt-5 font-semibold tracking-[-0.025em] text-balance ${large ? 'text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]' : 'text-2xl sm:text-3xl'}`}>
+      <h3 className={`h-card mt-3 text-balance uppercase ${large ? 'text-4xl leading-[1.02] sm:text-5xl' : 'text-3xl leading-[1.05] sm:text-4xl'}`}>
         {service.title}
       </h3>
       <p className="mt-5 max-w-lg leading-relaxed text-tinta">{service.description}</p>
@@ -112,7 +107,7 @@ function Split({ service }: { service: Service }) {
   return (
     <article id={`servico-${service.id}`} className="grid gap-10 border-t border-noite/10 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10">
       <Reveal className="lg:col-span-5 lg:pb-10">
-        <p className="mb-10 hidden text-[9rem] leading-none font-semibold tracking-tighter text-areia-300 lg:block" aria-hidden>
+        <p className="mb-6 hidden font-display text-[10rem] leading-none font-extrabold text-areia-300 lg:block" aria-hidden>
           {service.number}
         </p>
         <Body service={service} large />

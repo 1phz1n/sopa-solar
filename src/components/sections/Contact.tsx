@@ -44,10 +44,7 @@ export function Contact() {
       <div className="pointer-events-none absolute -bottom-1/2 left-1/2 -z-10 size-[60rem] -translate-x-1/2 rounded-full bg-sol/10 blur-3xl" />
       <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <Reveal>
-            <p className="eyebrow text-sol">Contato</p>
-          </Reveal>
-          <SplitText id="contato-titulo" text="Precisa de um serviço no seu sistema solar?" className="h-section mt-6 max-w-[14ch] text-balance" highlight={[5, 6, 7]} />
+          <SplitText id="contato-titulo" text="Precisa de um serviço no seu sistema solar?" className="h-section max-w-[14ch] text-balance" highlight={[5, 6, 7]} highlightClass="text-sun" />
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-areia/70">
               Conte para nós o que você precisa. Nossa equipe poderá entender sua necessidade e orientar os próximos
@@ -66,7 +63,7 @@ export function Contact() {
 
         <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
           <form onSubmit={submit} className="rounded-[1.75rem] bg-noite-900/60 p-6 ring-1 ring-areia/10 backdrop-blur sm:p-10" aria-describedby={`${uid}-hint`}>
-            <h3 className="text-xl font-semibold tracking-tight">Solicite seu atendimento</h3>
+            <h3 className="h-card text-2xl uppercase">Solicite seu atendimento</h3>
             <p id={`${uid}-hint`} className="mt-2 text-sm text-areia/55">
               Ao enviar, abriremos o WhatsApp com sua mensagem pronta.
             </p>
@@ -81,7 +78,7 @@ export function Contact() {
               </label>
               <label className="block sm:col-span-2">
                 <span className="mb-2 block text-sm text-areia/70">Serviço</span>
-                <select name="servico" value={service} onChange={(e) => setService(e.target.value as ServiceId)} className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 fill=%22none%22 stroke=%22%23F5A623%22 stroke-width=%222%22><path d=%22M2 4l4 4 4-4%22/></svg>')] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10`}>
+                <select name="servico" value={service} onChange={(e) => setService(e.target.value as ServiceId)} className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 fill=%22none%22 stroke=%22%23FF7A00%22 stroke-width=%222%22><path d=%22M2 4l4 4 4-4%22/></svg>')] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10`}>
                   <option value="" className="text-noite">Ainda não sei / preciso de orientação</option>
                   {services.map((s) => (
                     <option key={s.id} value={s.id} className="text-noite">

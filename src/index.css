@@ -1,21 +1,24 @@
 @import 'tailwindcss';
 
-/* Identidade visual oficial — Sopa Solar (Proposta 01) */
+/* Identidade visual oficial, Sopa Solar (logo versão 2) */
 @theme {
-  --color-noite: #0f2a44; /* Azul noite */
-  --color-noite-950: #0a1d30;
-  --color-noite-900: #0c2238;
-  --color-noite-800: #14365a;
-  --color-noite-700: #1e4670;
-  --color-sol: #f5a623; /* Sol */
-  --color-sol-600: #d98c0f;
-  --color-sol-300: #f9c56f;
-  --color-areia: #fbf7ef; /* Areia */
+  --color-noite: #10243d; /* Azul profundo (fundo escuro da marca) */
+  --color-noite-950: #0a1829;
+  --color-noite-900: #0d1e33;
+  --color-noite-800: #1a3555;
+  --color-noite-700: #284a70; /* Azul da marca (SOPA) */
+  --color-azul: #284a70;
+  --color-sol: #ff7a00; /* Laranja da marca (SOLAR) */
+  --color-sol-600: #c85a00; /* Laranja para texto sobre fundos claros */
+  --color-sol-300: #ff9a3d;
+  --color-amarelo: #ffd23f; /* Início do degradê do sol */
+  --color-areia: #fbf7ef;
   --color-areia-200: #f3ecdd;
   --color-areia-300: #e8dfcb;
-  --color-tinta: #3b4b5c;
+  --color-tinta: #3a4c62;
 
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Roboto Condensed', 'Roboto', ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 26rem;
@@ -58,18 +61,20 @@
   .container-site {
     @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12;
   }
-  .eyebrow {
-    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.22em] uppercase;
-  }
-  .eyebrow::before {
-    content: '';
-    @apply block h-px w-8 bg-current opacity-60;
-  }
   .h-display {
-    @apply text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] xs:text-5xl sm:text-6xl lg:text-[5.25rem];
+    @apply font-display text-[3.1rem] leading-[0.98] font-bold tracking-[-0.015em] uppercase xs:text-[3.5rem] sm:text-7xl lg:text-[6.1rem];
   }
   .h-section {
-    @apply text-[2rem] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem];
+    @apply font-display text-[2.4rem] leading-[1] font-bold tracking-[-0.01em] uppercase sm:text-6xl lg:text-[4.4rem];
+  }
+  .h-card {
+    @apply font-display font-bold tracking-[-0.005em];
+  }
+  .text-sun {
+    background: linear-gradient(100deg, var(--color-amarelo), var(--color-sol) 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   /* Padrão de células fotovoltaicas, derivado do símbolo da marca */
   .cells {

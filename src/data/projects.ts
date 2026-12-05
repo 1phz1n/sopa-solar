@@ -20,7 +20,7 @@ export type Project = {
 
 /**
  * ESTRUTURA PREPARADA PARA TRABALHOS REAIS.
- * Os itens abaixo são espaços reservados — não representam serviços executados.
+ * Os itens abaixo são espaços reservados e não representam serviços executados.
  * Para publicar um trabalho: adicione as fotos em /public/assets/projects/<id>/
  * e preencha título, descrição e localidade.
  */

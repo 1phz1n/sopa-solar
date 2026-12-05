@@ -1,6 +1,6 @@
 /**
  * Dados institucionais da Sopa Solar.
- * Preencha os canais de contato quando forem confirmados — campos vazios
+ * Preencha os canais de contato quando forem confirmados. Campos vazios
  * não são exibidos no site publicado (em desenvolvimento aparecem como "a informar").
  */
 type Contact = { whatsapp: string; whatsappDisplay: string; instagram: string; email: string; address: string }

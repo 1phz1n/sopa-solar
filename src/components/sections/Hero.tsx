@@ -21,28 +21,20 @@ export function Hero() {
 
   return (
     <section ref={ref} id="inicio" aria-label="Apresentação" className="relative isolate overflow-hidden bg-noite text-areia">
-      {/* Grade de células + sol — elementos gráficos discretos derivados do símbolo */}
+      {/* Grade de células e sol: elementos gráficos discretos derivados do símbolo */}
       <div className="cells pointer-events-none absolute inset-0 -z-10 text-areia opacity-[0.035] [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_75%)]" />
       <SunRays />
 
       <div className="container-site grid min-h-[100svh] items-center gap-12 pt-28 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-32 lg:pb-24">
         <motion.div className="lg:col-span-7" style={reduce ? undefined : { y: textY, opacity: fade }}>
-          <motion.p
-            className="eyebrow text-sol"
-            initial={reduce ? false : { opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease, delay: 0.2 }}
-          >
-            Serviços técnicos em energia solar fotovoltaica
-          </motion.p>
-
           <SplitText
             as="h1"
             immediate
             delay={0.3}
             text="Seu sistema solar merece cuidado especializado."
             highlight={[4, 5]}
-            className="h-display mt-6 max-w-[14ch] text-balance"
+            highlightClass="text-sun"
+            className="h-display max-w-[13ch] text-balance"
           />
 
           <motion.p
@@ -112,7 +104,7 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease, delay: 1.4 }}
           >
-            Somente serviços · não vendemos kits
+            Somente serviços. Não vendemos kits.
           </motion.div>
         </div>
       </div>
@@ -120,14 +112,13 @@ export function Hero() {
       <motion.button
         type="button"
         onClick={() => scrollToId('sobre')}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] tracking-[0.25em] text-areia/40 uppercase transition-colors hover:text-areia/80 lg:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center p-2 lg:flex"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8 }}
         aria-label="Rolar para a próxima seção"
       >
-        Role
-        <span className="relative block h-10 w-px overflow-hidden bg-areia/15">
+        <span className="relative block h-12 w-px overflow-hidden bg-areia/15">
           <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.2s_ease-in-out_infinite] bg-sol" />
         </span>
       </motion.button>
