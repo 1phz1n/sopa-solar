@@ -20,13 +20,13 @@ export function Footer() {
   const visible = contacts.filter((x) => x.value || pending)
 
   return (
-    <footer className="relative bg-noite-950 text-areia">
+    <footer className="relative border-t border-noite/10 bg-white text-noite">
       <div className="container-site pt-20 pb-10 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo className="h-14 w-auto" />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-areia/60">{site.summary}</p>
-            <p className="mt-6 text-sm font-medium text-sol">{site.slogan}</p>
+            <Logo variant="cor" className="h-14 w-auto" />
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-tinta">{site.summary}</p>
+            <p className="mt-6 text-sm font-medium text-sol-600">{site.slogan}</p>
           </div>
 
           <FooterCol title="Navegação" className="lg:col-span-2 lg:col-start-5">
@@ -66,17 +66,17 @@ export function Footer() {
             )}
             {visible.map((x) => (
               <li key={x.label} className="flex items-start gap-3">
-                <span className="mt-0.5 text-sol" aria-hidden>
+                <span className="mt-0.5 text-sol-600" aria-hidden>
                   {x.icon}
                 </span>
                 <span>
-                  <span className="block text-xs text-areia/40">{x.label}</span>
+                  <span className="block text-xs text-tinta/70">{x.label}</span>
                   {x.href ? (
                     <a href={x.href} className="link" target={x.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
                       {x.value}
                     </a>
                   ) : (
-                    <span className={x.value ? '' : 'text-areia/30 italic'}>{x.value ?? pending}</span>
+                    <span className={x.value ? '' : 'text-tinta/50 italic'}>{x.value ?? pending}</span>
                   )}
                 </span>
               </li>
@@ -84,13 +84,13 @@ export function Footer() {
           </FooterCol>
         </div>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-areia/10 pt-8 text-xs text-areia/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col gap-6 border-t border-noite/10 pt-8 text-xs text-tinta sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} Sopa Solar. Serviços e manutenção em sistemas fotovoltaicos.
           </p>
-          <button type="button" onClick={() => scrollToId('inicio')} className="group inline-flex items-center gap-2 self-start transition-colors hover:text-areia sm:self-auto">
+          <button type="button" onClick={() => scrollToId('inicio')} className="group inline-flex items-center gap-2 self-start transition-colors hover:text-noite sm:self-auto">
             Voltar ao topo
-            <span className="grid size-8 place-items-center rounded-full ring-1 ring-areia/20 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
+            <span className="grid size-8 place-items-center rounded-full ring-1 ring-noite/20 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
               <ArrowUp className="size-3.5" aria-hidden />
             </span>
           </button>
@@ -103,8 +103,8 @@ export function Footer() {
 function FooterCol({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="h-card text-lg text-areia uppercase">{title}</h2>
-      <ul className="mt-6 space-y-3 text-sm text-areia/75">{children}</ul>
+      <h2 className="h-card text-lg text-noite uppercase">{title}</h2>
+      <ul className="mt-6 space-y-3 text-sm text-tinta">{children}</ul>
     </div>
   )
 }
