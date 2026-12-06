@@ -1,16 +1,10 @@
 import { useEffect } from 'react'
-import { About } from './components/sections/About'
 import { Contact } from './components/sections/Contact'
-import { Differentials } from './components/sections/Differentials'
-import { Faq } from './components/sections/Faq'
 import { Footer } from './components/sections/Footer'
 import { Header } from './components/sections/Header'
 import { Hero } from './components/sections/Hero'
 import { Maintenance } from './components/sections/Maintenance'
-import { Process } from './components/sections/Process'
-import { Projects } from './components/sections/Projects'
 import { Services } from './components/sections/Services'
-import { Statement } from './components/sections/Statement'
 import { initSmoothScroll, scrollToId } from './lib/scroll'
 
 export default function App() {
@@ -29,15 +23,9 @@ export default function App() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <About />
         <Services />
-        <Statement />
         <Maintenance />
-        <Differentials />
-        <Projects />
-        <Process />
         <Contact />
-        <Faq />
       </main>
       <Footer />
     </>

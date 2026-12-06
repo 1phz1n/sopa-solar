@@ -7,7 +7,7 @@ Site institucional da **Sopa Solar**, empresa de serviços técnicos para sistem
 
 ## Tecnologias
 
-React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion (Framer Motion) · GSAP + ScrollTrigger · Lenis · Lucide React · Roboto Condensed (títulos) e Roboto (textos)
+React 19 · TypeScript · Vite · Tailwind CSS v4 · Motion (Framer Motion) · Lenis · Lucide React · Roboto Condensed (títulos) e Roboto (textos)
 
 ## Como rodar
 
@@ -21,14 +21,13 @@ npm run preview   # pré-visualiza o build
 ## Estrutura
 
 ```
-public/assets/          logo/ (oficial) · banners/ · about/ · services/ · projects/
+public/assets/          logo/ (oficial), banners/, services/, maintenance/
 src/data/site.ts        nome, slogans e canais de contato (WhatsApp, Instagram, e-mail, endereço)
-src/data/content.ts     serviços, diferenciais, etapas e FAQ
-src/data/projects.ts    galeria de trabalhos realizados
+src/data/content.ts     serviços
 src/data/assets.ts      registro das imagens (caminho, proporção, resolução)
 src/components/ui/      Button, Logo, MediaSlot (imagem + espaço reservado), Reveal/SplitText
-src/components/sections Header, Hero, About, Services, Statement, Maintenance, Differentials, Projects, Process, Contact, Faq, Footer
-src/lib/scroll.ts       Lenis + GSAP ScrollTrigger, navegação por âncoras
+src/components/sections Header, Hero, Services, Maintenance, Contact, Footer
+src/lib/scroll.ts       Lenis e navegação por âncoras
 ```
 
 ## Identidade visual (logo versão 2)
@@ -51,9 +50,8 @@ proporção e nome de arquivo corretos. Basta salvar a imagem no caminho indicad
 
 ## WhatsApp
 
-Preencha `contact.whatsapp` em `src/data/site.ts`. O botão "Falar com um especialista", o formulário de
-contato (que monta a mensagem com nome, cidade e serviço) e os botões "Solicitar atendimento" de cada
-serviço passam a abrir o WhatsApp automaticamente.
+Preencha `contact.whatsapp` em `src/data/site.ts`. Os botões "Solicitar atendimento", "Agendar manutenção" e "Falar no WhatsApp" passam a abrir o WhatsApp
+com uma mensagem pronta.
 
 ## Acessibilidade e desempenho
 

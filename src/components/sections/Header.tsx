@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { nav, site, whatsappLink } from '../../data/site'
-import { requestService } from '../../lib/events'
+import { requestContact } from '../../lib/contact'
 import { scrollToId, stopScroll } from '../../lib/scroll'
 import { Button } from '../ui/Button'
 import { Logo } from '../ui/Logo'
@@ -99,7 +99,7 @@ export function Header() {
 
             <div className="flex items-center gap-3">
               <div className="hidden sm:block">
-                <Button onClick={() => requestService()}>Solicitar orçamento</Button>
+                <Button onClick={() => requestContact()}>Solicitar orçamento</Button>
               </div>
               <button
                 type="button"
@@ -148,7 +148,6 @@ export function Header() {
                       exit={{ y: '100%' }}
                       transition={{ duration: 0.7, ease, delay: 0.15 + i * 0.05 }}
                     >
-                      <span className="w-7 text-xs font-medium text-sol-600 tabular-nums">0{i + 1}</span>
                       <span className={active === n.id ? 'text-sol-600' : ''}>{n.label}</span>
                     </motion.a>
                   </li>
@@ -167,12 +166,11 @@ export function Header() {
                 className="w-full"
                 onClick={() => {
                   setOpen(false)
-                  requestService()
+                  requestContact()
                 }}
               >
                 Solicitar orçamento
               </Button>
-              <p className="text-center text-sm text-tinta">{site.slogan}</p>
               {whatsappLink() && (
                 <a href={whatsappLink()!} className="block text-center text-sm text-tinta underline-offset-4 hover:underline">
                   WhatsApp {site.contact.whatsappDisplay}

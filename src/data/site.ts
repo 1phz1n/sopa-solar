@@ -8,11 +8,6 @@ type Contact = { whatsapp: string; whatsappDisplay: string; instagram: string; e
 export const site = {
   name: 'Sopa Solar',
   slogan: 'Serviço solar? Com a gente é sopa.',
-  slogans: [
-    'Mexeu na placa? Chama o Sopa.',
-    'Seu sistema solar em boas mãos.',
-    'Da relocação à manutenção, é sopa.',
-  ],
   summary:
     'Serviços técnicos e manutenção para sistemas de energia solar fotovoltaica. Cuidamos do sistema que você já possui e executamos instalações com projeto e homologação.',
   contact: {
@@ -31,8 +26,6 @@ export const site = {
 export const nav = [
   { id: 'inicio', label: 'Início' },
   { id: 'servicos', label: 'Serviços' },
-  { id: 'sobre', label: 'Sobre nós' },
-  { id: 'trabalhos', label: 'Trabalhos realizados' },
   { id: 'contato', label: 'Contato' },
 ] as const
 
