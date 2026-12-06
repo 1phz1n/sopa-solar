@@ -6,7 +6,7 @@ const pillars = [
   { title: 'Especialistas', text: 'Atendimento dedicado exclusivamente a serviços em sistemas fotovoltaicos.' },
   { title: 'Técnica', text: 'Cada serviço é planejado conforme as condições da instalação.' },
   { title: 'Organização', text: 'Instalações organizadas, componentes identificados e cabeamento adequado.' },
-  { title: 'Cuidado', text: 'Foco no sistema que você já tem, para que ele siga rendendo.' },
+  { title: 'Toda a PB', text: 'Atendimento em todo o estado da Paraíba, da capital ao sertão.' },
 ]
 
 export function About() {
@@ -25,8 +25,8 @@ export function About() {
             <div className="space-y-5 text-lg leading-relaxed text-tinta lg:pt-2">
               <Reveal delay={0.1}>
                 <p>
-                  A Sopa Solar presta serviços técnicos para sistemas de energia solar fotovoltaica. Atendemos quem já tem um sistema
-                  instalado e quem precisa de uma instalação com projeto e homologação.
+                  A Sopa Solar presta serviços técnicos para sistemas de energia solar fotovoltaica. Atendemos em toda a Paraíba, tanto
+                  quem já tem um sistema instalado quanto quem precisa de uma instalação com projeto e homologação.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>

@@ -1,6 +1,8 @@
+import { ArrowDown, MapPin } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { images } from '../../data/assets'
+import { site } from '../../data/site'
 import { requestContact } from '../../lib/contact'
 import { scrollToId } from '../../lib/scroll'
 import { Button } from '../ui/Button'
@@ -55,10 +57,24 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 1 }}
         >
-          <Button size="lg" onClick={() => requestContact()}>
-            Solicitar atendimento
-          </Button>
+          <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+            <Button size="lg" onClick={() => requestContact()}>
+              Solicitar atendimento
+            </Button>
+            <Button size="lg" variant="ghost-light" icon={<ArrowDown className="size-[1.05rem]" />} onClick={() => scrollToId('servicos')}>
+              Conhecer os serviços
+            </Button>
+          </div>
         </motion.div>
+        <motion.p
+          className="mt-10 flex items-center gap-2 text-sm font-medium text-white/85"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.3 }}
+        >
+          <MapPin className="size-4 text-sol" aria-hidden />
+          {site.region}
+        </motion.p>
       </motion.div>
 
       <motion.button

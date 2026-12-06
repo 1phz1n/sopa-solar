@@ -95,3 +95,40 @@ export const services: Service[] = [
     },
   },
 ]
+
+export const steps = [
+  { title: 'Contato', text: 'Você fala com a gente e conta o que precisa no seu sistema solar.' },
+  { title: 'Avaliação', text: 'Entendemos a situação da instalação e o serviço adequado para o seu caso.' },
+  { title: 'Planejamento', text: 'Definimos as etapas, o escopo e os próximos passos com você.' },
+  { title: 'Execução', text: 'Executamos o serviço conforme o planejamento e as condições técnicas do local.' },
+] as const
+
+export const faq = [
+  { q: 'Vocês atendem em quais cidades?', a: 'Atendemos em toda a Paraíba, da capital ao sertão.' },
+  { q: 'Vocês realizam relocação de placas solares?', a: 'Sim. Fazemos a desmontagem e a reinstalação dos módulos em um novo local, conforme avaliação técnica.' },
+  { q: 'Vocês fazem manutenção de sistemas já instalados?', a: 'Sim. Realizamos manutenção preventiva e corretiva em sistemas fotovoltaicos.' },
+  { q: 'Vocês realizam instalação com projeto e homologação?', a: 'Sim. Desenvolvemos o projeto e cuidamos da homologação junto à concessionária, conforme cada caso.' },
+  { q: 'Vocês fazem o padrão de entrada de energia?', a: 'Sim. Montamos e adequamos o padrão de entrada conforme as normas da concessionária.' },
+] as const
+
+/** Algumas cidades exibidas na faixa de cobertura. Atendimento em todo o estado. */
+export const cities = [
+  'João Pessoa',
+  'Campina Grande',
+  'Santa Rita',
+  'Patos',
+  'Bayeux',
+  'Sousa',
+  'Cabedelo',
+  'Cajazeiras',
+  'Guarabira',
+  'Sapé',
+  'Mamanguape',
+  'Queimadas',
+  'Monteiro',
+  'Pombal',
+  'Esperança',
+  'Catolé do Rocha',
+  'Itabaiana',
+  'Princesa Isabel',
+] as const

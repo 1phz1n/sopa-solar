@@ -26,7 +26,11 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo variant="cor" className="h-14 w-auto" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-tinta">{site.summary}</p>
-            <p className="mt-6 text-sm font-medium text-sol-600">{site.slogan}</p>
+            <p className="mt-6 flex items-center gap-2 text-sm font-medium text-noite">
+              <MapPin className="size-4 text-sol-600" aria-hidden />
+              {site.region}
+            </p>
+            <p className="mt-3 text-sm font-medium text-sol-600">{site.slogan}</p>
           </div>
 
           <FooterCol title="Navegação" className="lg:col-span-2 lg:col-start-5">

@@ -17,7 +17,7 @@ export function Header() {
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
-    setScrolled(y > 24)
+    setScrolled(y > window.innerHeight - 90)
     setHidden(y > 480 && y > prev && !open)
   })
 
@@ -47,6 +47,8 @@ export function Header() {
     requestAnimationFrame(() => scrollToId(id))
   }
 
+  const solid = scrolled || open
+
   return (
     <>
       <motion.header
@@ -55,8 +57,8 @@ export function Header() {
         transition={{ duration: 0.5, ease }}
       >
         <div
-          className={`bg-white/[0.97] backdrop-blur-xl transition-shadow duration-500 ${
-            scrolled || open ? 'shadow-[0_8px_30px_-12px_rgba(16,36,61,0.25)]' : ''
+          className={`transition-[background-color,box-shadow] duration-500 ${
+            solid ? 'bg-white/[0.97] shadow-[0_8px_30px_-12px_rgba(16,36,61,0.25)] backdrop-blur-xl' : 'bg-transparent'
           }`}
         >
           <div className="container-site flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
@@ -69,7 +71,7 @@ export function Header() {
               className="relative z-10 shrink-0"
               aria-label="Sopa Solar, ir para o início"
             >
-              <Logo variant="cor" className="h-10 w-auto lg:h-12" />
+              <Logo variant={solid ? 'cor' : 'branco'} className="h-10 w-auto lg:h-12" />
             </a>
 
             <nav aria-label="Principal" className="hidden lg:block">
@@ -84,11 +86,17 @@ export function Header() {
                       }}
                       aria-current={active === n.id ? 'true' : undefined}
                       className={`relative rounded-full px-3.5 py-2 text-[0.84rem] transition-colors duration-300 xl:px-4 ${
-                        active === n.id ? 'text-noite' : 'text-tinta hover:text-noite'
+                        solid
+                          ? active === n.id
+                            ? 'text-noite'
+                            : 'text-tinta hover:text-noite'
+                          : active === n.id
+                            ? 'text-white'
+                            : 'text-white/75 hover:text-white'
                       }`}
                     >
                       {active === n.id && (
-                        <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-noite/[0.07]" transition={{ duration: 0.5, ease }} />
+                        <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-noite/[0.07]' : 'bg-white/15'}`} transition={{ duration: 0.5, ease }} />
                       )}
                       {n.label}
                     </a>
@@ -103,7 +111,9 @@ export function Header() {
               </div>
               <button
                 type="button"
-                className="relative z-10 grid size-11 place-items-center rounded-full text-noite ring-1 ring-noite/20 ring-inset lg:hidden"
+                className={`relative z-10 grid size-11 place-items-center rounded-full ring-1 ring-inset transition-colors lg:hidden ${
+                  solid ? 'text-noite ring-noite/20' : 'text-white ring-white/40'
+                }`}
                 aria-expanded={open}
                 aria-controls="menu-mobile"
                 aria-label={open ? 'Fechar menu' : 'Abrir menu'}

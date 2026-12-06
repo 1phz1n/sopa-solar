@@ -8,8 +8,9 @@ type Contact = { whatsapp: string; whatsappDisplay: string; instagram: string; e
 export const site = {
   name: 'Sopa Solar',
   slogan: 'Serviço solar? Com a gente é sopa.',
+  region: 'Atendemos em toda a Paraíba',
   summary:
-    'Serviços técnicos e manutenção para sistemas de energia solar fotovoltaica. Cuidamos do sistema que você já possui e executamos instalações com projeto e homologação.',
+    'Serviços técnicos e manutenção para sistemas de energia solar fotovoltaica em toda a Paraíba. Cuidamos do sistema que você já possui e executamos instalações com projeto e homologação.',
   contact: {
     /** Somente dígitos, com DDI e DDD. Ex.: 5511999999999 */
     whatsapp: '',
@@ -27,6 +28,8 @@ export const nav = [
   { id: 'inicio', label: 'Início' },
   { id: 'sobre', label: 'Quem somos' },
   { id: 'servicos', label: 'Serviços' },
+  { id: 'como-funciona', label: 'Como funciona' },
+  { id: 'duvidas', label: 'Dúvidas' },
   { id: 'contato', label: 'Contato' },
 ] as const
 
