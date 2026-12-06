@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { About } from './components/sections/About'
 import { Contact } from './components/sections/Contact'
 import { Footer } from './components/sections/Footer'
 import { Header } from './components/sections/Header'
@@ -23,6 +24,7 @@ export default function App() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <About />
         <Services />
         <Maintenance />
         <Contact />

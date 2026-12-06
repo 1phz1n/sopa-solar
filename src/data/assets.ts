@@ -37,6 +37,13 @@ export const images = {
     alt: 'Vista aérea de casa com sistema fotovoltaico no telhado',
     brief: 'Vista aérea de residência com sistema solar',
   },
+  about: {
+    src: '/assets/about/sobre.jpg',
+    ratio: '21:9',
+    size: '2000 × 1333 px',
+    alt: 'Equipe técnica trabalhando sobre módulos fotovoltaicos em um telhado',
+    brief: 'Equipe trabalhando em uma instalação',
+  },
   maintenance: {
     src: '/assets/maintenance/manutencao-em-dia.jpg',
     ratio: '4:5',

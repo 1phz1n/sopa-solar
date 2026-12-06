@@ -63,12 +63,12 @@ export function Hero() {
 
       <motion.button
         type="button"
-        onClick={() => scrollToId('servicos')}
+        onClick={() => scrollToId('sobre')}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 p-2 lg:block"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8 }}
-        aria-label="Rolar para os serviços"
+        aria-label="Rolar para a próxima seção"
       >
         <span className="relative block h-12 w-px overflow-hidden bg-white/20">
           <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.2s_ease-in-out_infinite] bg-sol" />

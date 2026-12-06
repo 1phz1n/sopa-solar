@@ -31,6 +31,7 @@ Para trocar por uma foto própria, basta substituir o arquivo mantendo o mesmo n
 | --- | --- | --- | --- |
 | `banners/hero.jpg` | Topo do site (fundo) | tela inteira | [18306343](https://www.pexels.com/photo/black-solar-panels-18306343/) |
 | `banners/contato.jpg` | Seção de contato (fundo) | tela inteira | [9875680](https://www.pexels.com/photo/industry-house-roof-technology-9875680/) |
+| `about/sobre.jpg` | Quem somos | 21:9 (4:3 no celular) | [6961122](https://www.pexels.com/photo/solar-technicians-installing-solar-panels-6961122/) |
 | `services/relocacao.jpg` | Serviço 01 | 4:3 | [6040783](https://www.pexels.com/photo/man-installing-solar-panels-6040783/) |
 | `services/instalacao.jpg` | Serviço 02 | 4:3 | [8853507](https://www.pexels.com/photo/solar-technician-installing-solar-panel-8853507/) |
 | `services/manutencao.jpg` | Serviço 03 | 4:3 | [14614021](https://www.pexels.com/photo/men-working-on-pv-panels-14614021/) |
