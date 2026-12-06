@@ -1,11 +1,16 @@
-import { whatsappLink } from '../data/site'
+import type { ServiceId } from '../data/content'
 import { scrollToId } from './scroll'
 
-const message = 'Olá, Sopa Solar! Gostaria de solicitar um atendimento para o meu sistema solar.'
+const EVENT = 'sopa:select-service'
 
-/** Abre o WhatsApp quando o número estiver configurado; senão leva à seção de contato. */
-export function requestContact(service?: string) {
-  const url = whatsappLink(service ? `Olá, Sopa Solar! Gostaria de solicitar: ${service}.` : message)
-  if (url) window.open(url, '_blank', 'noopener,noreferrer')
-  else scrollToId('contato')
+/** Leva o visitante ao formulário de contato, com o serviço já selecionado quando informado. */
+export function requestContact(service?: ServiceId) {
+  window.dispatchEvent(new CustomEvent<ServiceId | undefined>(EVENT, { detail: service }))
+  scrollToId('contato')
+}
+
+export function onServiceRequest(cb: (s: ServiceId | undefined) => void) {
+  const handler = (e: Event) => cb((e as CustomEvent<ServiceId | undefined>).detail)
+  window.addEventListener(EVENT, handler)
+  return () => window.removeEventListener(EVENT, handler)
 }

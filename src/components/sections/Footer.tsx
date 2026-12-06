@@ -49,7 +49,7 @@ export function Footer() {
           <FooterCol title="Serviços" className="lg:col-span-3 lg:col-start-7">
             {services.map((s) => (
               <li key={s.id}>
-                <button type="button" onClick={() => requestContact(s.title)} className="link text-left">
+                <button type="button" onClick={() => requestContact(s.id)} className="link text-left">
                   {s.title}
                 </button>
               </li>

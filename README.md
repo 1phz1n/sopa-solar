@@ -53,6 +53,17 @@ proporção e nome de arquivo corretos. Basta salvar a imagem no caminho indicad
 Preencha `contact.whatsapp` em `src/data/site.ts`. Os botões "Solicitar atendimento", "Agendar manutenção" e "Falar no WhatsApp" passam a abrir o WhatsApp
 com uma mensagem pronta.
 
+## Formulário de contato e CRM
+
+O formulário envia os dados por `src/lib/leads.ts`, o único ponto de integração:
+
+- **Com CRM:** defina a variável `VITE_CRM_ENDPOINT` (no Netlify: *Project configuration › Environment variables*)
+  e faça um novo deploy. O site enviará um `POST` em JSON para esse endereço com:
+  `nome`, `telefone`, `cidade`, `servico`, `mensagem`, `origem` (`"site"`) e `criadoEm` (data ISO).
+  O endpoint precisa aceitar requisições do domínio do site (CORS).
+- **Sem CRM:** se houver número de WhatsApp em `src/data/site.ts`, a solicitação é aberta no WhatsApp com a
+  mensagem pronta.
+
 ## Acessibilidade e desempenho
 
 HTML semântico, link "pular para o conteúdo", navegação por teclado, `aria-*` em menu, FAQ e galeria,
