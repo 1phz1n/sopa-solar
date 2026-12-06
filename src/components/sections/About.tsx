@@ -5,7 +5,7 @@ import { Reveal, SplitText } from '../ui/Reveal'
 const pillars = [
   { title: 'Especialistas', text: 'Atendimento dedicado exclusivamente a serviços em sistemas fotovoltaicos.' },
   { title: 'Técnica', text: 'Cada serviço é planejado conforme as condições da instalação.' },
-  { title: 'Organização', text: 'Instalações padronizadas, componentes identificados e cabeamento adequado.' },
+  { title: 'Organização', text: 'Instalações organizadas, componentes identificados e cabeamento adequado.' },
   { title: 'Cuidado', text: 'Foco no sistema que você já tem, para que ele siga rendendo.' },
 ]
 
@@ -31,7 +31,7 @@ export function About() {
               </Reveal>
               <Reveal delay={0.2}>
                 <p>
-                  Nosso trabalho é cuidar da estrutura que você já possui: relocar, manter, padronizar e adequar, para que o seu sistema
+                  Nosso trabalho é cuidar da estrutura que você já possui: relocar, manter, fazer o padrão e adequar, para que o seu sistema
                   funcione com segurança e gere a energia esperada.
                 </p>
               </Reveal>

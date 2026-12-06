@@ -64,18 +64,18 @@ export const services: Service[] = [
   },
   {
     id: 'padronizacao',
-    summary: 'Organização e padronização da instalação elétrica e dos componentes.',
+    summary: 'Montagem e adequação do padrão de entrada de energia conforme as normas da concessionária.',
     number: '04',
-    title: 'Padronização de sistemas',
+    title: 'Padronização (padrão de entrada)',
     short: 'Padronização',
     description:
-      'Adequação, organização e padronização de instalações elétricas e componentes de sistemas fotovoltaicos, conforme requisitos técnicos aplicáveis.',
+      'Montagem, troca e adequação do padrão de entrada de energia, como caixa de medição, disjuntor e aterramento, conforme as exigências da concessionária.',
     image: {
       src: '/assets/services/padronizacao.jpg',
       ratio: '4:3',
       size: '1600 × 1200 px',
-      alt: 'Técnicos realizando medições em inversor e cabeamento',
-      brief: 'Quadro, string box ou cabeamento organizado e identificado',
+      alt: 'Eletricista trabalhando em uma caixa de medição de energia',
+      brief: 'Padrão de entrada de energia (caixa de medição)',
     },
   },
   {

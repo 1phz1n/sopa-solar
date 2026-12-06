@@ -35,7 +35,7 @@ Para trocar por uma foto própria, basta substituir o arquivo mantendo o mesmo n
 | `services/relocacao.jpg` | Serviço 01 | 4:3 | [6040783](https://www.pexels.com/photo/man-installing-solar-panels-6040783/) |
 | `services/instalacao.jpg` | Serviço 02 | 4:3 | [8853507](https://www.pexels.com/photo/solar-technician-installing-solar-panel-8853507/) |
 | `services/manutencao.jpg` | Serviço 03 | 4:3 | [14614021](https://www.pexels.com/photo/men-working-on-pv-panels-14614021/) |
-| `services/padronizacao.jpg` | Serviço 04 | 4:3 | [11645013](https://www.pexels.com/photo/construction-workers-at-work-11645013/) |
+| `services/padronizacao.jpg` | Serviço 04 (padrão de entrada) | 4:3 | [17842832](https://www.pexels.com/photo/electrician-by-fuse-box-17842832/) |
 | `services/adequacao.jpg` | Serviço 05 | 4:3 | [6961110](https://www.pexels.com/photo/solar-technician-installing-solar-panels-6961110/) |
 | `maintenance/manutencao-em-dia.jpg` | Manutenção em dia | 4:3 | [14614266](https://www.pexels.com/photo/men-working-with-solar-panels-14614266/) |
 
