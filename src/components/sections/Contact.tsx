@@ -1,30 +1,35 @@
 import { MessageCircle, Send } from 'lucide-react'
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
 import { images } from '../../data/assets'
 import { services, type ServiceId } from '../../data/content'
 import { site, whatsappLink } from '../../data/site'
 import { onServiceRequest } from '../../lib/contact'
 import { submitLead } from '../../lib/leads'
+import { formatPhone } from '../../lib/phone'
 import { Button } from '../ui/Button'
 import { MediaSlot } from '../ui/MediaSlot'
+import { SuccessModal } from '../ui/SuccessModal'
 import { Reveal, SplitText } from '../ui/Reveal'
 
 const field =
   'w-full rounded-xl border-0 bg-white/[0.07] px-4 py-3.5 text-white ring-1 ring-white/15 transition placeholder:text-white/40 ring-inset focus:bg-white/[0.1] focus:ring-2 focus:ring-sol focus:outline-none'
 
-type Status = 'idle' | 'sending' | 'crm' | 'whatsapp' | 'indisponivel' | 'erro'
+type Status = 'idle' | 'sending' | 'crm' | 'whatsapp' | 'indisponivel' | 'erro' | 'telefone'
 
 const messages: Partial<Record<Status, string>> = {
-  crm: 'Recebemos sua solicitação. Em breve entraremos em contato.',
   whatsapp: 'Mensagem preparada no WhatsApp. É só confirmar o envio.',
   indisponivel: 'O envio do formulário ainda não está ativo. Configure o CRM ou o WhatsApp em src/data/site.ts.',
   erro: 'Não foi possível enviar agora. Tente novamente em instantes.',
+  telefone: 'Informe um telefone com DDD, por exemplo (83) 99999-9999.',
 }
 
 export function Contact() {
   const uid = useId()
   const [service, setService] = useState<ServiceId | ''>('')
   const [status, setStatus] = useState<Status>('idle')
+  const [phone, setPhone] = useState('')
+  const [sentName, setSentName] = useState('')
+  const closeModal = useCallback(() => setStatus('idle'), [])
 
   useEffect(() => onServiceRequest((s) => s && setService(s)), [])
 
@@ -35,6 +40,11 @@ export function Contact() {
     const form = e.currentTarget
     const data = new FormData(form)
     const chosen = services.find((s) => s.id === data.get('servico'))
+    if (phone.replace(/\D/g, '').length < 10) {
+      form.querySelector<HTMLInputElement>('input[name=telefone]')?.focus()
+      setStatus('telefone')
+      return
+    }
     setStatus('sending')
     try {
       const result = await submitLead({
@@ -46,11 +56,13 @@ export function Contact() {
         origem: 'site',
         criadoEm: new Date().toISOString(),
       })
-      setStatus(result)
       if (result === 'crm') {
+        setSentName(String(data.get('nome') ?? '').trim().split(' ')[0])
         form.reset()
+        setPhone('')
         setService('')
       }
+      setStatus(result)
     } catch {
       setStatus('erro')
     }
@@ -96,7 +108,22 @@ export function Contact() {
               </label>
               <label className="block">
                 <span className="mb-2 block text-sm text-white/70">Telefone / WhatsApp</span>
-                <input required name="telefone" type="tel" autoComplete="tel" inputMode="tel" className={field} placeholder="(00) 00000-0000" />
+                <input
+                  required
+                  name="telefone"
+                  type="tel"
+                  autoComplete="tel-national"
+                  inputMode="numeric"
+                  maxLength={15}
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(formatPhone(e.target.value))
+                    if (status === 'telefone') setStatus('idle')
+                  }}
+                  aria-invalid={status === 'telefone'}
+                  className={field}
+                  placeholder="(83) 99999-9999"
+                />
               </label>
               <label className="block">
                 <span className="mb-2 block text-sm text-white/70">Cidade</span>
@@ -139,6 +166,7 @@ export function Contact() {
           </form>
         </Reveal>
       </div>
+      <SuccessModal open={status === 'crm'} name={sentName} onClose={closeModal} />
     </section>
   )
 }
