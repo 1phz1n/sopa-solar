@@ -1,6 +1,7 @@
-import { ArrowUp, AtSign, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowUp, AtSign, Mail, MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { services } from '../../data/content'
+import { WhatsAppIcon } from '../ui/WhatsAppChat'
 import { instagramLink, nav, site, whatsappLink } from '../../data/site'
 import { requestContact } from '../../lib/contact'
 import { scrollToId } from '../../lib/scroll'
@@ -12,7 +13,7 @@ const year = new Date().getFullYear()
 export function Footer() {
   const c = site.contact
   const contacts: Array<{ icon: ReactNode; label: string; value: string | null; href: string | null }> = [
-    { icon: <MessageCircle className="size-4" />, label: 'WhatsApp', value: c.whatsappDisplay || null, href: whatsappLink() },
+    { icon: <WhatsAppIcon className="size-[1.1rem] text-[#25d366]" />, label: 'WhatsApp', value: c.whatsappDisplay || null, href: whatsappLink() },
     { icon: <AtSign className="size-4" />, label: 'Instagram', value: c.instagram ? `@${c.instagram.replace(/^@/, '')}` : null, href: instagramLink() },
     { icon: <Mail className="size-4" />, label: 'E-mail', value: c.email || null, href: c.email ? `mailto:${c.email}` : null },
     { icon: <MapPin className="size-4" />, label: 'Endereço', value: c.address || null, href: null },
@@ -88,7 +89,7 @@ export function Footer() {
           </FooterCol>
         </div>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-noite/10 pt-8 text-xs text-tinta sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex flex-col gap-6 border-t border-noite/10 pt-8 pb-20 text-xs text-tinta sm:flex-row sm:items-center sm:justify-between sm:pr-20 sm:pb-0">
           <p>
             © {year} Sopa Solar. Serviços e manutenção em sistemas fotovoltaicos.
           </p>

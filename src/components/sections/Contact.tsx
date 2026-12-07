@@ -1,4 +1,3 @@
-import { MessageCircle, Send } from 'lucide-react'
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
 import { images } from '../../data/assets'
 import { services, type ServiceId } from '../../data/content'
@@ -89,7 +88,7 @@ export function Contact() {
           {directLink && (
             <Reveal delay={0.25}>
               <div className="mt-10">
-                <Button size="lg" variant="ghost-light" href={directLink} icon={<MessageCircle className="size-[1.05rem]" />}>
+                <Button size="lg" variant="ghost-light" href={directLink} icon={false}>
                   Falar no WhatsApp
                 </Button>
                 {site.contact.whatsappDisplay && <p className="mt-4 text-sm text-white/60">{site.contact.whatsappDisplay}</p>}
@@ -157,7 +156,7 @@ export function Contact() {
                 />
               </label>
             </div>
-            <Button type="submit" size="lg" className="mt-8 w-full" disabled={status === 'sending'} icon={<Send className="size-[1.05rem]" />}>
+            <Button type="submit" size="lg" className="mt-8 w-full" disabled={status === 'sending'} icon={false}>
               {status === 'sending' ? 'Enviando...' : 'Enviar solicitação'}
             </Button>
             <p id={`${uid}-status`} role="status" aria-live="polite" className="mt-4 min-h-5 text-center text-sm text-white/70">
