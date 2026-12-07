@@ -13,9 +13,9 @@ export const site = {
     'Serviços técnicos e manutenção para sistemas de energia solar fotovoltaica em toda a Paraíba. Cuidamos do sistema que você já possui e executamos instalações com projeto e homologação.',
   contact: {
     /** Somente dígitos, com DDI e DDD. Ex.: 5511999999999 */
-    whatsapp: '',
+    whatsapp: '5583999356937',
     /** Como o número deve aparecer na tela. Ex.: (11) 99999-9999 */
-    whatsappDisplay: '',
+    whatsappDisplay: '(83) 99935-6937',
     /** Usuário do Instagram, sem @ */
     instagram: '',
     email: '',

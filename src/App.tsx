@@ -9,6 +9,7 @@ import { Header } from './components/sections/Header'
 import { Hero } from './components/sections/Hero'
 import { Maintenance } from './components/sections/Maintenance'
 import { Services } from './components/sections/Services'
+import { WhatsAppChat } from './components/ui/WhatsAppChat'
 import { initSmoothScroll, scrollToId } from './lib/scroll'
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppChat />
     </>
   )
 }
