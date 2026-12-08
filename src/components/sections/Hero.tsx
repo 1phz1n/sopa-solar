@@ -1,8 +1,7 @@
-import { ArrowDown, MapPin } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { images } from '../../data/assets'
-import { site } from '../../data/site'
 import { requestContact } from '../../lib/contact'
 import { scrollToId } from '../../lib/scroll'
 import { Button } from '../ui/Button'
@@ -39,20 +38,20 @@ export function Hero() {
           as="h1"
           immediate
           delay={0.3}
-          text="Seu sistema solar merece cuidado especializado."
+          text="Serviços e manutenção em energia solar."
           highlight={[4, 5]}
-          className="h-display max-w-[14ch] text-balance"
+          className="font-display text-[2.1rem] leading-[1.04] font-bold tracking-[-0.01em] uppercase xs:text-[2.4rem] sm:text-[2.75rem] lg:text-[3.4rem] max-w-[18ch] text-balance"
         />
         <motion.p
-          className="mt-7 max-w-lg text-lg leading-relaxed text-white/85"
+          className="mt-5 max-w-md text-base leading-relaxed text-white/80 sm:text-lg"
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 0.85 }}
         >
-          Relocação, instalação, manutenção e padronização de sistemas fotovoltaicos.
+          Instalação, manutenção, relocação e padronização de sistemas fotovoltaicos.
         </motion.p>
         <motion.div
-          className="mt-10"
+          className="mt-8"
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 1 }}
@@ -66,15 +65,6 @@ export function Hero() {
             </Button>
           </div>
         </motion.div>
-        <motion.p
-          className="mt-10 flex items-center gap-2 text-sm font-medium text-white/85"
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.3 }}
-        >
-          <MapPin className="size-4 text-sol" aria-hidden />
-          {site.region}
-        </motion.p>
       </motion.div>
 
       <motion.button
