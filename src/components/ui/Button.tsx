@@ -18,7 +18,7 @@ type Props = ComponentPropsWithoutRef<'button'> & {
 }
 
 export function Button({ variant = 'sol', icon, children, className = '', href, size = 'md', ...rest }: Props) {
-  const cls = `group/btn relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-medium tracking-tight transition-[background-color,box-shadow,transform] duration-300 ease-out-expo active:scale-[0.97] ${
+  const cls = `group/btn relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-md font-medium tracking-tight transition-[background-color,box-shadow,transform] duration-300 ease-out-expo active:scale-[0.97] ${
     size === 'lg' ? 'h-14 px-7 text-[0.95rem]' : 'h-12 px-6 text-sm'
   } ${styles[variant]} ${className}`
   const content = (

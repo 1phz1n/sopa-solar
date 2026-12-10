@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <>
-      <a href="#conteudo" className="sr-only z-[100] rounded-full bg-sol px-5 py-3 font-medium text-noite focus:not-sr-only focus:fixed focus:top-4 focus:left-4">
+      <a href="#conteudo" className="sr-only z-[100] rounded-md bg-sol px-5 py-3 font-medium text-noite focus:not-sr-only focus:fixed focus:top-4 focus:left-4">
         Pular para o conteúdo
       </a>
       <Header />

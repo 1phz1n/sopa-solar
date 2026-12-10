@@ -41,7 +41,7 @@ export function Faq() {
                   >
                     <span className="transition-colors group-hover:text-noite-700">{item.q}</span>
                     <span
-                      className={`grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-noite/15 transition-all duration-500 ease-out-expo ${
+                      className={`grid size-10 shrink-0 place-items-center rounded-md ring-1 ring-noite/15 transition-all duration-500 ease-out-expo ${
                         isOpen ? 'rotate-45 bg-sol ring-sol' : 'group-hover:ring-noite/40'
                       }`}
                     >

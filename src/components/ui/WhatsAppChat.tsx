@@ -64,7 +64,7 @@ export function WhatsAppChat() {
                 <p className="font-medium leading-tight">{site.name}</p>
                 <p className="text-[0.8rem] text-white/65">Atendimento pelo WhatsApp</p>
               </div>
-              <button onClick={() => setOpen(false)} aria-label="Fechar conversa" className="grid size-9 place-items-center rounded-full transition hover:bg-white/10">
+              <button onClick={() => setOpen(false)} aria-label="Fechar conversa" className="grid size-9 place-items-center rounded-md transition hover:bg-white/10">
                 <X className="size-5" />
               </button>
             </div>
@@ -84,7 +84,7 @@ export function WhatsAppChat() {
                   <button
                     key={s}
                     onClick={() => enviar(s)}
-                    className="rounded-full border border-sol/40 bg-white px-3 py-1.5 text-left text-[0.8rem] font-medium text-sol-600 transition hover:bg-sol hover:text-white"
+                    className="rounded-md border border-sol/40 bg-white px-3 py-1.5 text-left text-[0.8rem] font-medium text-sol-600 transition hover:bg-sol hover:text-white"
                   >
                     {s}
                   </button>
@@ -114,7 +114,7 @@ export function WhatsAppChat() {
                 aria-label="Sua mensagem"
                 className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl bg-areia px-4 py-2.5 text-[0.92rem] text-noite outline-none placeholder:text-tinta/60 focus:ring-2 focus:ring-sol/50"
               />
-              <button type="submit" aria-label="Enviar pelo WhatsApp" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-white transition hover:bg-[#1ebe5b]">
+              <button type="submit" aria-label="Enviar pelo WhatsApp" className="grid size-11 shrink-0 place-items-center rounded-md bg-[#25d366] text-white transition hover:bg-[#1ebe5b]">
                 <Send className="size-5" />
               </button>
             </form>

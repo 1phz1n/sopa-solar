@@ -95,7 +95,7 @@ export function Footer() {
           </p>
           <button type="button" onClick={() => scrollToId('inicio')} className="group inline-flex items-center gap-2 self-start transition-colors hover:text-noite sm:self-auto">
             Voltar ao topo
-            <span className="grid size-8 place-items-center rounded-full ring-1 ring-noite/20 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
+            <span className="grid size-8 place-items-center rounded-md ring-1 ring-noite/20 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
               <ArrowUp className="size-3.5" aria-hidden />
             </span>
           </button>

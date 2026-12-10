@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { nav, site, whatsappLink } from '../../data/site'
 import { requestContact } from '../../lib/contact'
@@ -85,7 +86,7 @@ export function Header() {
                         go(n.id)
                       }}
                       aria-current={active === n.id ? 'true' : undefined}
-                      className={`relative rounded-full px-3.5 py-2 text-[0.84rem] transition-colors duration-300 xl:px-4 ${
+                      className={`relative rounded-md px-3.5 py-2 text-[0.84rem] transition-colors duration-300 xl:px-4 ${
                         solid
                           ? active === n.id
                             ? 'text-noite'
@@ -96,7 +97,7 @@ export function Header() {
                       }`}
                     >
                       {active === n.id && (
-                        <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-full ${solid ? 'bg-noite/[0.07]' : 'bg-white/15'}`} transition={{ duration: 0.5, ease }} />
+                        <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-md ${solid ? 'bg-noite/[0.07]' : 'bg-white/15'}`} transition={{ duration: 0.5, ease }} />
                       )}
                       {n.label}
                     </a>
@@ -111,7 +112,7 @@ export function Header() {
               </div>
               <button
                 type="button"
-                className={`relative z-10 grid size-11 place-items-center rounded-full ring-1 ring-inset transition-colors lg:hidden ${
+                className={`relative z-10 grid size-11 place-items-center rounded-md ring-1 ring-inset transition-colors lg:hidden ${
                   solid ? 'text-noite ring-noite/20' : 'text-white ring-white/40'
                 }`}
                 aria-expanded={open}
@@ -119,10 +120,7 @@ export function Header() {
                 aria-label={open ? 'Fechar menu' : 'Abrir menu'}
                 onClick={() => setOpen((o) => !o)}
               >
-                <span className="relative block h-3 w-5" aria-hidden>
-                  <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-all duration-500 ease-out-expo ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
-                  <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-all duration-500 ease-out-expo ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
-                </span>
+                {open ? <X className="size-5" strokeWidth={1.75} aria-hidden /> : <Menu className="size-5" strokeWidth={1.75} aria-hidden />}
               </button>
             </div>
           </div>
