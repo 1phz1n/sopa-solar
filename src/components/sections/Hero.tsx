@@ -31,40 +31,64 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-noite/70" />
 
       <motion.div
-        className="container-site flex flex-col justify-end pt-32 pb-20 sm:pb-24 lg:justify-center lg:pt-24"
+        className="container-site flex flex-col items-center justify-center pt-28 pb-24 text-center sm:pt-32 lg:pb-28"
         style={reduce ? undefined : { y: textY, opacity: fade }}
       >
+        <motion.p
+          className="flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.32em] text-sol uppercase sm:text-xs"
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 0.15 }}
+        >
+          <span className="h-px w-8 bg-sol/60 sm:w-12" aria-hidden />
+          Energia solar
+          <span className="h-px w-8 bg-sol/60 sm:w-12" aria-hidden />
+        </motion.p>
         <SplitText
           as="h1"
           immediate
           delay={0.3}
           text="Serviços e manutenção em energia solar."
           highlight={[4, 5]}
-          className="font-display text-[2.1rem] leading-[1.04] font-bold tracking-[-0.01em] uppercase xs:text-[2.4rem] sm:text-[2.75rem] lg:text-[3.4rem] max-w-[18ch] text-balance"
+          className="mt-6 max-w-[15ch] font-display text-[2.6rem] leading-[1] font-bold tracking-[-0.01em] text-balance uppercase xs:text-[3rem] sm:text-[3.8rem] lg:text-[4.6rem] xl:text-[5.2rem]"
         />
         <motion.p
-          className="mt-5 max-w-md text-base leading-relaxed text-white/80 sm:text-lg"
+          className="mt-6 max-w-xl text-balance text-base leading-relaxed text-white/80 sm:text-lg lg:text-xl"
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 0.85 }}
         >
-          Instalação, manutenção, relocação e padronização de sistemas fotovoltaicos.
+          Cuidamos do seu sistema fotovoltaico do início ao fim.
         </motion.p>
         <motion.div
-          className="mt-8"
+          className="mt-9 flex w-full flex-col items-stretch gap-3 xs:w-auto xs:flex-row xs:justify-center"
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 1 }}
         >
-          <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-            <Button size="lg" onClick={() => requestContact()}>
-              Solicitar atendimento
-            </Button>
-            <Button size="lg" variant="ghost-light" icon={<ArrowDown className="size-[1.05rem]" />} onClick={() => scrollToId('servicos')}>
-              Conhecer os serviços
-            </Button>
-          </div>
+          <Button size="lg" onClick={() => requestContact()}>
+            Solicitar atendimento
+          </Button>
+          <Button size="lg" variant="ghost-light" icon={<ArrowDown className="size-[1.05rem]" />} onClick={() => scrollToId('servicos')}>
+            Conhecer os serviços
+          </Button>
         </motion.div>
+        <motion.ul
+          className="mt-12 grid w-full max-w-3xl grid-cols-2 overflow-hidden rounded-md border border-white/15 bg-white/[0.06] backdrop-blur-sm sm:mt-14 sm:grid-cols-4"
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 1.15 }}
+        >
+          {['Instalação', 'Manutenção', 'Relocação', 'Padronização'].map((t, i) => (
+            <li
+              key={t}
+              className={`flex flex-col items-center gap-1 px-3 py-4 sm:py-5 ${i % 2 ? 'border-l border-white/15' : ''} ${i > 1 ? 'border-t border-white/15 sm:border-t-0' : ''} ${i === 2 ? 'sm:border-l' : ''}`}
+            >
+              <span className="font-display text-xs font-semibold text-sol">0{i + 1}</span>
+              <span className="text-sm font-medium text-white sm:text-[0.95rem]">{t}</span>
+            </li>
+          ))}
+        </motion.ul>
       </motion.div>
 
       <motion.button
