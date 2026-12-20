@@ -1,65 +1,57 @@
+import { ClipboardList, MapPin, ShieldCheck, Wrench } from 'lucide-react'
 import { images } from '../../data/assets'
+import { IconeCirculo, Titulo } from '../ui/Decor'
 import { MediaSlot } from '../ui/MediaSlot'
-import { Reveal, SplitText } from '../ui/Reveal'
+import { Reveal } from '../ui/Reveal'
 
 const pillars = [
-  { title: 'Especialistas', text: 'Atendimento dedicado exclusivamente a serviços em sistemas fotovoltaicos.' },
-  { title: 'Técnica', text: 'Cada serviço é planejado conforme as condições da instalação.' },
-  { title: 'Organização', text: 'Instalações organizadas, componentes identificados e cabeamento adequado.' },
-  { title: 'Toda a PB', text: 'Atendimento em todo o estado da Paraíba, da capital ao sertão.' },
+  { icon: ShieldCheck, title: 'Especialistas', text: 'Atendimento dedicado exclusivamente a serviços em sistemas fotovoltaicos.' },
+  { icon: Wrench, title: 'Técnica', text: 'Cada serviço é planejado conforme as condições da instalação.' },
+  { icon: ClipboardList, title: 'Organização', text: 'Instalações organizadas, componentes identificados e cabeamento adequado.' },
+  { icon: MapPin, title: 'Toda a PB', text: 'Atendimento em todo o estado da Paraíba, da capital ao sertão.' },
 ]
 
 export function About() {
   return (
-    <section id="sobre" aria-labelledby="sobre-titulo">
-      <div className="bg-white pt-24 pb-20 sm:pt-32 sm:pb-28">
-        <div className="container-site">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-            <SplitText
-              id="sobre-titulo"
-              text="Especialistas em cuidar do seu sistema solar."
-              highlight={[4, 5, 6]}
-              highlightClass="text-sol-600"
-              className="h-section max-w-[15ch] text-balance"
-            />
-            <div className="space-y-5 text-lg leading-relaxed text-tinta lg:pt-2">
-              <Reveal delay={0.1}>
-                <p>
-                  A Sopa Solar presta serviços técnicos para sistemas de energia solar fotovoltaica. Atendemos em toda a Paraíba, tanto
-                  quem já tem um sistema instalado quanto quem precisa de uma instalação com projeto e homologação.
-                </p>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <p>
-                  Nosso trabalho é cuidar da estrutura que você já possui: relocar, manter, fazer o padrão e adequar, para que o seu sistema
-                  funcione com segurança e gere a energia esperada.
-                </p>
-              </Reveal>
-            </div>
+    <section id="sobre" aria-labelledby="sobre-titulo" className="relative overflow-hidden bg-white pt-12 pb-24 sm:pt-16 sm:pb-28">
+      <div className="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal y={50} className="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <div aria-hidden className="absolute -top-6 -left-6 h-2/3 w-2/3 rounded-[2rem] bg-sol sm:-top-8 sm:-left-8" />
+          <div aria-hidden className="absolute -right-6 -bottom-8 size-32 rounded-full bg-mar sm:-right-10 sm:-bottom-12 sm:size-44" />
+          <div className="relative aspect-[4/3.4] overflow-hidden rounded-[1.75rem] ring-8 ring-white">
+            <MediaSlot slot={images.about} fill parallax={6} className="absolute! inset-0" sizes="(min-width:1024px) 45vw, 100vw" />
           </div>
+        </Reveal>
 
-          <Reveal y={60} className="mt-14 sm:mt-20">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[21/9]">
-              <MediaSlot slot={images.about} fill parallax={8} className="absolute! inset-0" sizes="100vw" />
-            </div>
+        <div>
+          <Reveal>
+            <Titulo id="sobre-titulo" antes="Quem somos" texto="Especialistas em cuidar do seu" destaque="sistema solar." />
           </Reveal>
-        </div>
-      </div>
+          <Reveal delay={0.1}>
+            <p className="mt-6 text-lg leading-relaxed text-tinta">
+              A Sopa Solar presta serviços técnicos para sistemas de energia solar fotovoltaica. Atendemos em toda a Paraíba, tanto quem
+              já tem um sistema instalado quanto quem precisa de uma instalação com projeto e homologação.
+            </p>
+            <p className="mt-4 leading-relaxed text-tinta">
+              Nosso trabalho é cuidar da estrutura que você já possui: relocar, manter, fazer o padrão e adequar, para que o seu sistema
+              funcione com segurança e gere a energia esperada.
+            </p>
+          </Reveal>
 
-      <div className="bg-noite text-white">
-        <ul className="container-site grid sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p, i) => (
-            <Reveal
-              as="li"
-              key={p.title}
-              delay={i * 0.08}
-              className="border-white/15 py-10 sm:px-6 sm:py-14 xl:px-8 lg:border-l lg:first:border-l-0 lg:first:pl-0 max-sm:border-b max-sm:last:border-b-0"
-            >
-              <h3 className="font-display text-4xl font-bold uppercase">{p.title}</h3>
-              <p className="mt-3 max-w-[26ch] leading-relaxed text-white/70">{p.text}</p>
-            </Reveal>
-          ))}
-        </ul>
+          <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            {pillars.map((p, i) => (
+              <Reveal as="li" key={p.title} delay={0.1 + i * 0.07} className="flex gap-4">
+                <IconeCirculo tom={i % 2 ? 'sol' : 'mar'}>
+                  <p.icon className="size-6" aria-hidden />
+                </IconeCirculo>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-noite">{p.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-tinta">{p.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
-type Variant = 'sol' | 'ghost-light' | 'ghost-dark' | 'noite'
+type Variant = 'sol' | 'ghost-light' | 'ghost-dark' | 'noite' | 'mar'
 
 const styles: Record<Variant, string> = {
   sol: 'bg-sol text-noite hover:bg-sol-300',
   noite: 'bg-noite text-areia hover:bg-noite-800',
+  mar: 'bg-mar text-white hover:bg-mar-600',
   'ghost-light': 'text-areia ring-1 ring-inset ring-areia/30 hover:ring-areia/70 hover:bg-areia/5',
   'ghost-dark': 'text-noite ring-1 ring-inset ring-noite/25 hover:ring-noite/70 hover:bg-noite/5',
 }

@@ -1,53 +1,44 @@
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
-import { useRef } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { steps } from '../../data/content'
-import { Reveal, SplitText } from '../ui/Reveal'
+import { Onda, Titulo } from '../ui/Decor'
+import { Reveal } from '../ui/Reveal'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
 export function Process() {
-  const ref = useRef<HTMLOListElement>(null)
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] })
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
-
   return (
-    <section id="como-funciona" aria-labelledby="processo-titulo" className="bg-white py-24 sm:py-32">
+    <section id="como-funciona" aria-labelledby="processo-titulo" className="relative overflow-hidden bg-mar-50 pt-14 pb-36 sm:pt-16 sm:pb-44">
       <div className="container-site">
-        <SplitText id="processo-titulo" text="Do primeiro contato à solução." highlight={[4]} highlightClass="text-sol-600" className="h-section max-w-[14ch]" />
+        <Reveal>
+          <Titulo id="processo-titulo" centro antes="Como funciona" texto="Do primeiro contato à" destaque="solução." className="max-w-2xl" />
+        </Reveal>
 
-        <ol ref={ref} className="relative mt-16 grid gap-12 pl-12 lg:mt-20 lg:grid-cols-4 lg:gap-8 lg:pt-14 lg:pl-0">
-          <span aria-hidden className="absolute top-2 bottom-2 left-[0.6875rem] w-px bg-areia-300 lg:top-[0.6875rem] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto">
-            <motion.span
-              className="absolute inset-0 hidden origin-left bg-sol lg:block"
-              style={reduce ? { scaleX: 1 } : { scaleX: progress }}
-            />
-            <motion.span className="absolute inset-0 origin-top bg-sol lg:hidden" style={reduce ? { scaleY: 1 } : { scaleY: progress }} />
-          </span>
-
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative">
-              <motion.span
-                aria-hidden
-                className="absolute top-0.5 -left-12 grid size-6 place-items-center rounded-full bg-sol ring-8 ring-white lg:-top-14 lg:left-0"
-                initial={reduce ? false : { scale: 0.3, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, margin: '0px 0px -20% 0px' }}
-                transition={{ duration: 0.6, ease, delay: i * 0.15 }}
+        <div className="relative mt-16">
+          <ol className="relative grid gap-x-6 gap-y-14 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <motion.li
+                key={s.title}
+                className={`relative flex flex-col items-center rounded-2xl bg-white px-6 pt-0 pb-8 text-center shadow-[0_24px_50px_-30px_rgba(13,36,102,0.45)] ${i % 2 ? 'lg:mt-10' : ''}`}
+                initial={reduce ? false : { opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                transition={{ duration: 0.8, ease, delay: i * 0.12 }}
               >
-                <span className="size-2 rounded-full bg-white" />
-              </motion.span>
-              <Reveal delay={i * 0.12}>
-                <p className="font-display text-5xl font-extrabold text-areia-300 tabular-nums" aria-hidden>
-                  0{i + 1}
-                </p>
-                <h3 className="h-card mt-2 text-2xl uppercase sm:text-3xl">{s.title}</h3>
-                <p className="mt-3 max-w-xs leading-relaxed text-tinta">{s.text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+                <span
+                  aria-hidden
+                  className={`-mt-8 grid size-16 place-items-center rounded-full font-display text-2xl font-extrabold text-white ring-[6px] ring-mar-50 ${i % 2 ? 'bg-mar' : 'bg-sol'}`}
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold text-noite">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-tinta">{s.text}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
       </div>
+      <Onda cor="#ffffff" />
     </section>
   )
 }

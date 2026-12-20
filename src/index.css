@@ -17,8 +17,16 @@
   --color-areia-300: #e8dfcb;
   --color-tinta: #3a4c62;
 
-  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Roboto Condensed', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  /* Azul vivo e laranja, em blocos com curvas */
+  --color-mar: #1f4fd8;
+  --color-mar-600: #1a43bd;
+  --color-mar-700: #15379c;
+  --color-mar-900: #0d2466;
+  --color-mar-50: #eef3ff;
+  --color-mar-100: #dde7ff;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 26rem;
@@ -62,13 +70,17 @@
     @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12;
   }
   .h-display {
-    @apply font-display text-[3.1rem] leading-[0.98] font-bold tracking-[-0.015em] uppercase xs:text-[3.5rem] sm:text-7xl lg:text-[6.1rem];
+    @apply font-display text-[3.4rem] leading-[0.92] font-black tracking-[-0.03em] uppercase xs:text-[4rem] sm:text-[5.2rem] lg:text-[6.4rem];
   }
   .h-section {
-    @apply font-display text-[2.4rem] leading-[1] font-bold tracking-[-0.01em] uppercase sm:text-6xl lg:text-[4.4rem];
+    @apply font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-[3.6rem];
   }
   .h-card {
-    @apply font-display font-bold tracking-[-0.005em];
+    @apply font-display font-bold tracking-[-0.01em];
+  }
+  /* Linha pequena acima do título ("Quem somos", "Serviços"...) */
+  .sobre-titulo {
+    @apply font-display text-lg font-semibold text-sol sm:text-xl;
   }
 }
 
@@ -89,11 +101,20 @@
 
 @layer components {
   .link {
-    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-out-expo hover:bg-[length:100%_1px] hover:text-noite;
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-out-expo hover:bg-[length:100%_1px] hover:text-sol;
   }
 }
 
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes flutua {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes flutua-lento {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(8px, -6px); }
 }

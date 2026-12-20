@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react'
-import { images } from '../../data/assets'
 import { services, type ServiceId } from '../../data/content'
 import { site, whatsappLink } from '../../data/site'
 import { onServiceRequest } from '../../lib/contact'
 import { submitLead } from '../../lib/leads'
 import { formatPhone } from '../../lib/phone'
 import { Button } from '../ui/Button'
-import { MediaSlot } from '../ui/MediaSlot'
 import { SuccessModal } from '../ui/SuccessModal'
-import { Reveal, SplitText } from '../ui/Reveal'
+import { Onda, Titulo } from '../ui/Decor'
+import { Reveal } from '../ui/Reveal'
 
 const field =
-  'w-full rounded-xl border-0 bg-white/[0.07] px-4 py-3.5 text-white ring-1 ring-white/15 transition placeholder:text-white/40 ring-inset focus:bg-white/[0.1] focus:ring-2 focus:ring-sol focus:outline-none'
+  'w-full rounded-md border-0 bg-mar-50 px-4 py-3.5 text-noite ring-1 ring-mar/10 transition placeholder:text-tinta/50 ring-inset focus:bg-white focus:ring-2 focus:ring-mar focus:outline-none'
 
 type Status = 'idle' | 'sending' | 'crm' | 'whatsapp' | 'indisponivel' | 'erro' | 'telefone'
 
@@ -68,20 +67,19 @@ export function Contact() {
   }
 
   return (
-    <section id="contato" aria-labelledby="contato-titulo" className="relative isolate overflow-hidden bg-noite py-24 text-white sm:py-32 lg:py-40">
-      <MediaSlot slot={images.contact} tone="dark" fill parallax={10} className="absolute! inset-0 -z-20" sizes="100vw" />
-      <div className="absolute inset-0 -z-10 bg-noite/90" />
+    <section id="contato" aria-labelledby="contato-titulo" className="relative isolate overflow-hidden bg-mar pt-16 pb-36 text-white sm:pt-20 sm:pb-44">
+      <svg aria-hidden viewBox="0 0 1440 900" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 size-full">
+        <path d="M1440 900 H 0 V 760 C 260 700, 420 820, 700 700 C 980 580, 1160 420, 1440 380 Z" fill="#ff7a00" />
+        <path d="M0 720 C 260 660, 420 780, 700 660 C 980 540, 1160 380, 1460 330" fill="none" stroke="white" strokeOpacity="0.55" strokeWidth="2" />
+      </svg>
 
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
-          <SplitText
-            id="contato-titulo"
-            text="Precisa de um serviço no seu sistema solar?"
-            highlight={[5, 6, 7]}
-            className="h-section max-w-[14ch] text-balance"
-          />
+          <Reveal>
+            <Titulo id="contato-titulo" claro antes="Contato" texto="Precisa de um serviço no seu" destaque="sistema solar?" />
+          </Reveal>
           <Reveal delay={0.15}>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-white/75">
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-white/85">
               Conte para nós o que você precisa. Nossa equipe poderá entender sua necessidade e orientar os próximos passos.
             </p>
           </Reveal>
@@ -91,22 +89,22 @@ export function Contact() {
                 <Button size="lg" variant="ghost-light" href={directLink} icon={false}>
                   Falar no WhatsApp
                 </Button>
-                {site.contact.whatsappDisplay && <p className="mt-4 text-sm text-white/60">{site.contact.whatsappDisplay}</p>}
+                {site.contact.whatsappDisplay && <p className="mt-4 text-sm text-white/75">{site.contact.whatsappDisplay}</p>}
               </div>
             </Reveal>
           )}
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-          <form onSubmit={submit} className="rounded-[1.75rem] bg-noite/80 p-6 ring-1 ring-white/10 backdrop-blur sm:p-10" aria-describedby={`${uid}-status`}>
-            <h3 className="h-card text-2xl uppercase">Solicite seu atendimento</h3>
+          <form onSubmit={submit} className="rounded-2xl bg-white p-6 text-noite shadow-[0_40px_80px_-40px_rgba(8,20,70,0.7)] sm:p-10" aria-describedby={`${uid}-status`}>
+            <h3 className="font-display text-2xl font-bold">Solicite seu <span className="text-sol">atendimento</span></h3>
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-sm text-white/70">Nome</span>
+                <span className="mb-2 block text-sm font-medium text-tinta">Nome</span>
                 <input required name="nome" autoComplete="name" className={field} placeholder="Seu nome" />
               </label>
               <label className="block">
-                <span className="mb-2 block text-sm text-white/70">Telefone / WhatsApp</span>
+                <span className="mb-2 block text-sm font-medium text-tinta">Telefone / WhatsApp</span>
                 <input
                   required
                   name="telefone"
@@ -125,11 +123,11 @@ export function Contact() {
                 />
               </label>
               <label className="block">
-                <span className="mb-2 block text-sm text-white/70">Cidade</span>
+                <span className="mb-2 block text-sm font-medium text-tinta">Cidade</span>
                 <input required name="cidade" autoComplete="address-level2" className={field} placeholder="Onde está o sistema" />
               </label>
               <label className="block">
-                <span className="mb-2 block text-sm text-white/70">Serviço</span>
+                <span className="mb-2 block text-sm font-medium text-tinta">Serviço</span>
                 <select
                   name="servico"
                   value={service}
@@ -147,7 +145,7 @@ export function Contact() {
                 </select>
               </label>
               <label className="block sm:col-span-2">
-                <span className="mb-2 block text-sm text-white/70">Conte o que você precisa</span>
+                <span className="mb-2 block text-sm font-medium text-tinta">Conte o que você precisa</span>
                 <textarea
                   name="mensagem"
                   rows={4}
@@ -159,12 +157,13 @@ export function Contact() {
             <Button type="submit" size="lg" className="mt-8 w-full" disabled={status === 'sending'} icon={false}>
               {status === 'sending' ? 'Enviando...' : 'Enviar solicitação'}
             </Button>
-            <p id={`${uid}-status`} role="status" aria-live="polite" className="mt-4 min-h-5 text-center text-sm text-white/70">
+            <p id={`${uid}-status`} role="status" aria-live="polite" className="mt-4 min-h-5 text-center text-sm text-tinta">
               {messages[status]}
             </p>
           </form>
         </Reveal>
       </div>
+      <Onda cor="#0d2466" />
       <SuccessModal open={status === 'crm'} name={sentName} onClose={closeModal} />
     </section>
   )
