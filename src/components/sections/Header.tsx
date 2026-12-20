@@ -59,7 +59,7 @@ export function Header() {
       >
         <div
           className={`transition-[background-color,box-shadow] duration-500 ${
-            solid ? 'bg-white/[0.97] shadow-[0_8px_30px_-12px_rgba(16,36,61,0.25)] backdrop-blur-xl' : 'bg-transparent'
+            solid ? 'border-b border-noite/10 bg-papel/[0.96] backdrop-blur-xl' : 'bg-transparent'
           }`}
         >
           <div className="container-site flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
@@ -72,11 +72,11 @@ export function Header() {
               className="relative z-10 shrink-0"
               aria-label="Sopa Solar, ir para o início"
             >
-              <Logo variant={solid ? 'cor' : 'branco'} className="h-10 w-auto lg:h-12" />
+              <Logo variant="cor" className="h-10 w-auto lg:h-12" />
             </a>
 
             <nav aria-label="Principal" className="hidden lg:block">
-              <ul className="flex items-center gap-1">
+              <ul className="flex items-center rounded-md bg-noite p-1">
                 {nav.map((n) => (
                   <li key={n.id}>
                     <a
@@ -86,18 +86,12 @@ export function Header() {
                         go(n.id)
                       }}
                       aria-current={active === n.id ? 'true' : undefined}
-                      className={`relative rounded-md px-3.5 py-2 text-[0.84rem] transition-colors duration-300 xl:px-4 ${
-                        solid
-                          ? active === n.id
-                            ? 'text-noite'
-                            : 'text-tinta hover:text-noite'
-                          : active === n.id
-                            ? 'text-white'
-                            : 'text-white/75 hover:text-white'
+                      className={`relative isolate block rounded-[4px] px-3.5 py-2 text-[0.74rem] font-medium tracking-[0.08em] uppercase transition-colors duration-300 xl:px-5 ${
+                        active === n.id ? 'text-noite' : 'text-white/80 hover:text-white'
                       }`}
                     >
                       {active === n.id && (
-                        <motion.span layoutId="nav-pill" className={`absolute inset-0 -z-10 rounded-md ${solid ? 'bg-noite/[0.07]' : 'bg-white/15'}`} transition={{ duration: 0.5, ease }} />
+                        <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-[4px] bg-white" transition={{ duration: 0.5, ease }} />
                       )}
                       {n.label}
                     </a>
@@ -108,13 +102,11 @@ export function Header() {
 
             <div className="flex items-center gap-3">
               <div className="hidden sm:block">
-                <Button variant={solid ? 'sol' : 'noite'} onClick={() => requestContact()}>Solicitar orçamento</Button>
+                <Button onClick={() => requestContact()}>Solicitar orçamento</Button>
               </div>
               <button
                 type="button"
-                className={`relative z-10 grid size-11 place-items-center rounded-md ring-1 ring-inset transition-colors lg:hidden ${
-                  solid ? 'text-noite ring-noite/20' : 'text-white ring-white/40'
-                }`}
+                className={`relative z-10 grid size-11 place-items-center rounded-md ring-1 ring-inset transition-colors lg:hidden text-noite ring-noite/25`}
                 aria-expanded={open}
                 aria-controls="menu-mobile"
                 aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -134,7 +126,7 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-40 flex flex-col bg-white text-noite lg:hidden"
+            className="fundo-grade fixed inset-0 z-40 flex flex-col text-noite lg:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -150,7 +142,7 @@ export function Header() {
                         e.preventDefault()
                         go(n.id)
                       }}
-                      className="flex items-baseline gap-4 py-2 font-display text-[2.4rem] leading-tight font-bold uppercase xs:text-5xl"
+                      className="flex items-baseline gap-4 py-1.5 font-display text-[2.6rem] leading-tight xs:text-5xl"
                       initial={{ y: '100%' }}
                       animate={{ y: 0 }}
                       exit={{ y: '100%' }}

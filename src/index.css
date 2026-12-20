@@ -17,16 +17,10 @@
   --color-areia-300: #e8dfcb;
   --color-tinta: #3a4c62;
 
-  /* Azul vivo e laranja, em blocos com curvas */
-  --color-mar: #1f4fd8;
-  --color-mar-600: #1a43bd;
-  --color-mar-700: #15379c;
-  --color-mar-900: #0d2466;
-  --color-mar-50: #eef3ff;
-  --color-mar-100: #dde7ff;
+  --color-papel: #f2ede3; /* Fundo de papel */
 
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anton', 'Impact', ui-sans-serif, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 26rem;
@@ -48,7 +42,7 @@
     overflow: hidden;
   }
   body {
-    @apply bg-areia text-noite font-sans antialiased;
+    @apply bg-papel text-noite font-sans antialiased;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
@@ -66,22 +60,41 @@
 }
 
 @layer components {
+  /* Papel quadriculado */
+  .fundo-grade {
+    background-color: var(--color-papel);
+    background-image:
+      linear-gradient(rgba(16, 36, 61, 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 36, 61, 0.075) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+  }
+  .fundo-grade-escuro {
+    background-color: var(--color-noite);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+  }
+  /* Letra com sombra deslocada, como impressa */
+  .texto-3d {
+    text-shadow: 0.06em 0.06em 0 rgba(0, 0, 0, 0.35);
+  }
+
   .container-site {
     @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12;
   }
   .h-display {
-    @apply font-display text-[3.4rem] leading-[0.92] font-black tracking-[-0.03em] uppercase xs:text-[4rem] sm:text-[5.2rem] lg:text-[6.4rem];
+    @apply font-display text-[3.3rem] leading-[1.02] font-normal tracking-[0.005em] xs:text-[3.8rem] sm:text-[5rem] lg:text-[4.4rem] xl:text-[5rem];
   }
   .h-section {
-    @apply font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-[3.6rem];
+    @apply font-display text-[2.6rem] leading-[1.05] font-normal tracking-[0.005em] sm:text-6xl lg:text-[4.2rem];
   }
   .h-card {
     @apply font-display font-bold tracking-[-0.01em];
   }
   /* Linha pequena acima do título ("Quem somos", "Serviços"...) */
-  .sobre-titulo {
-    @apply font-display text-lg font-semibold text-sol sm:text-xl;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,7 +114,7 @@
 
 @layer components {
   .link {
-    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-out-expo hover:bg-[length:100%_1px] hover:text-sol;
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size,color] duration-500 ease-out-expo hover:bg-[length:100%_1px] hover:text-sol-600;
   }
 }
 
@@ -110,11 +123,14 @@
   to { transform: translateX(-50%); }
 }
 
-@keyframes flutua {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes flutua-lento {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(8px, -6px); }
+
+/* Granulado leve de papel */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
 }

@@ -21,7 +21,7 @@ export function Footer() {
   const visible = contacts.filter((x) => x.value || pending)
 
   return (
-    <footer className="relative bg-mar-900 text-white">
+    <footer className="relative bg-noite-950 text-white">
       <div className="container-site pt-20 pb-10 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -71,7 +71,7 @@ export function Footer() {
             )}
             {visible.map((x) => (
               <li key={x.label} className="flex items-start gap-3">
-                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-mar text-white" aria-hidden>
+                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-md bg-white/10 text-sol" aria-hidden>
                   {x.icon}
                 </span>
                 <span>
@@ -95,7 +95,7 @@ export function Footer() {
           </p>
           <button type="button" onClick={() => scrollToId('inicio')} className="group inline-flex items-center gap-2 self-start transition-colors hover:text-white sm:self-auto">
             Voltar ao topo
-            <span className="grid size-8 place-items-center rounded-full bg-sol text-white transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
+            <span className="grid size-8 place-items-center rounded-md bg-sol text-noite transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">
               <ArrowUp className="size-3.5" aria-hidden />
             </span>
           </button>
@@ -108,7 +108,7 @@ export function Footer() {
 function FooterCol({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="font-display text-lg font-bold text-white">{title}</h2>
+      <h2 className="font-display text-2xl text-white">{title}</h2>
       <ul className="mt-6 space-y-3 text-sm text-white/75">{children}</ul>
     </div>
   )
