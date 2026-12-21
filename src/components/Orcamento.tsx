@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { cities, services, type ServiceId } from '../data/content'
+import { services, type ServiceId } from '../data/content'
 import { whatsappLink } from '../data/site'
 import { submitLead, type LeadResult } from '../lib/leads'
 import { formatPhone } from '../lib/phone'
@@ -208,12 +208,7 @@ export function Orcamento() {
                         </label>
                         <label className="block">
                           <span className={rotulo}>Cidade (Paraíba)</span>
-                          <input required name="cidade" list="cidades" autoComplete="address-level2" maxLength={70} value={cidade} onChange={(e) => setCidade(e.target.value)} className={campo} placeholder="Sua cidade" />
-                          <datalist id="cidades">
-                            {cities.map((c) => (
-                              <option key={c} value={c} />
-                            ))}
-                          </datalist>
+                          <input required name="cidade" autoComplete="off" maxLength={70} value={cidade} onChange={(e) => setCidade(e.target.value)} className={campo} placeholder="Sua cidade" />
                         </label>
                       </div>
                     )}
