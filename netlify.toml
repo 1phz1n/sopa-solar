@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# A página de orçamento é servida pelo mesmo index.html.
+[[redirects]]
+  from = "/orcamento"
+  to = "/index.html"
+  status = 200

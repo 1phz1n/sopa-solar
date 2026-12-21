@@ -53,6 +53,13 @@ proporção e nome de arquivo corretos. Basta salvar a imagem no caminho indicad
 Preencha `contact.whatsapp` em `src/data/site.ts`. Os botões "Solicitar atendimento", "Agendar manutenção" e "Falar no WhatsApp" passam a abrir o WhatsApp
 com uma mensagem pronta.
 
+## Página /orcamento
+
+Landing page em três etapas (fatura, projeto e contato), em `src/components/Orcamento.tsx`, sem menu nem rodapé.
+O pedido segue o mesmo caminho do formulário de contato, descrito abaixo.
+
+Qualquer outro endereço mostra a página 404 (`src/components/NaoEncontrada.tsx`).
+
 ## Formulário de contato e CRM
 
 O formulário envia os dados por `src/lib/leads.ts`, o único ponto de integração:
