@@ -10,3 +10,13 @@
   from = "/orcamento"
   to = "/index.html"
   status = 200
+
+# Só o próprio site pode rodar código aqui, e ele não aparece dentro de outros sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://sopa-solar-crm.netlify.app; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"

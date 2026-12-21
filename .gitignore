@@ -25,3 +25,9 @@ dist-ssr
 
 # Netlify
 .netlify
+
+# Segredos, cópias de dados e pacotes: nunca vão para o GitHub
+.env
+.env.*
+!.env.example
+*.zip
