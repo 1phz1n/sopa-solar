@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { services } from '../data/content'
+import { cities, services, type ServiceId } from '../data/content'
 import { whatsappLink } from '../data/site'
 import { submitLead, type LeadResult } from '../lib/leads'
 import { formatPhone } from '../lib/phone'
@@ -11,25 +11,37 @@ import { Logo } from './ui/Logo'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
-const ETAPAS = ['Fatura', 'Projeto', 'Contato'] as const
-const TITULOS = ['Informações da fatura', 'Informações do projeto', 'Informações de contato'] as const
-const FATURAS = ['R$ 300 a R$ 499', 'R$ 500 a R$ 999', 'R$ 1.000 a R$ 5.000', 'Mais de R$ 5.000']
-const TELHADOS = ['Cerâmica', 'Fibrocimento', 'Metálico', 'Laje', 'Solo']
-const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')
+const ETAPAS = ['Serviço', 'Detalhes', 'Contato'] as const
+const TITULOS = ['O que você precisa?', 'Conte um pouco mais', 'Seus dados'] as const
+
+type Escolha = ServiceId | 'orientacao'
+const SERVICOS: { valor: Escolha; nome: string }[] = [
+  ...services.map((s) => ({ valor: s.id, nome: s.short })),
+  { valor: 'orientacao', nome: 'Preciso de orientação' },
+]
+
+/** Pergunta da segunda etapa, conforme o serviço escolhido. */
+const DETALHES: Record<Escolha, { pergunta: string; opcoes: string[] }> = {
+  relocacao: { pergunta: 'Quantas placas serão movidas?', opcoes: ['Até 10', 'De 11 a 20', 'Mais de 20', 'Não sei'] },
+  instalacao: { pergunta: 'Você já tem os equipamentos?', opcoes: ['Já tenho tudo', 'Tenho uma parte', 'Ainda não tenho', 'Não sei'] },
+  manutencao: { pergunta: 'O que o seu sistema precisa?', opcoes: ['Parou de gerar', 'Está gerando pouco', 'Limpeza das placas', 'Revisão preventiva'] },
+  padronizacao: { pergunta: 'O que você precisa no padrão de entrada?', opcoes: ['Montar um novo', 'Trocar o atual', 'Adequar às normas', 'Não sei'] },
+  adequacao: { pergunta: 'Qual é a situação da instalação?', opcoes: ['Exigência da concessionária', 'Problema na instalação', 'Quero uma avaliação', 'Não sei'] },
+  orientacao: { pergunta: 'Você já tem energia solar?', opcoes: ['Sim, funcionando', 'Sim, com problema', 'Ainda não', 'Não sei'] },
+}
 
 const campo =
-  'w-full rounded-md border-2 border-noite/15 bg-papel px-4 py-3 text-noite transition placeholder:text-tinta/50 focus:border-noite focus:bg-white focus:outline-none'
-const rotulo = 'mb-2 block text-sm font-medium text-tinta'
+  'w-full rounded-md border-2 border-noite/15 bg-papel px-4 py-2 text-noite transition sm:py-2.5 placeholder:text-tinta/50 focus:border-noite focus:bg-white focus:outline-none'
+const rotulo = 'mb-1 block text-sm font-medium text-tinta'
 
 /** Página /orcamento: só o pedido de orçamento, em três etapas. */
 export function Orcamento() {
   const reduce = useReducedMotion()
   const [etapa, setEtapa] = useState(0)
-  const [fatura, setFatura] = useState('')
-  const [telhado, setTelhado] = useState('')
+  const [servico, setServico] = useState<Escolha | ''>('')
+  const [detalhe, setDetalhe] = useState('')
   const [nome, setNome] = useState('')
   const [telefone, setTelefone] = useState('')
-  const [uf, setUf] = useState('PB')
   const [cidade, setCidade] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
@@ -52,14 +64,14 @@ export function Orcamento() {
   }, [])
 
   const completo = [
-    !!fatura,
-    !!telhado,
-    nome.trim().length > 1 && telefone.replace(/\D/g, '').length >= 10 && !!uf && cidade.trim().length > 1,
+    !!servico,
+    !!detalhe,
+    nome.trim().length > 1 && telefone.replace(/\D/g, '').length >= 10 && cidade.trim().length > 1,
   ][etapa]
 
   async function avancar(e: FormEvent) {
     e.preventDefault()
-    if (!completo || enviando) return
+    if (!completo || enviando || !servico) return
     if (etapa < 2) return setEtapa(etapa + 1)
     setErro('')
     setEnviando(true)
@@ -67,9 +79,9 @@ export function Orcamento() {
       const r = await submitLead({
         nome: nome.trim(),
         telefone,
-        cidade: uf === 'PB' ? cidade.trim() : `${cidade.trim()} - ${uf}`,
-        servico: services.find((s) => s.id === 'instalacao')!.title,
-        mensagem: `Valor da fatura: ${fatura}. Tipo de telhado: ${telhado}.`,
+        cidade: cidade.trim(),
+        servico: services.find((s) => s.id === servico)?.title ?? 'Ainda não sei / preciso de orientação',
+        mensagem: `${DETALHES[servico].pergunta} ${detalhe}.`,
         origem: 'site',
         criadoEm: new Date().toISOString(),
       })
@@ -90,22 +102,22 @@ export function Orcamento() {
       <Raio contorno className="absolute bottom-[12%] left-[7%] -z-10 hidden size-28 -rotate-12 text-sol lg:block" />
       <Pontos className="absolute top-[38%] left-[12%] -z-10 hidden size-[66px] text-noite/25 lg:block" />
 
-      <header className="container-site py-6 lg:py-8">
-        <Logo variant="cor" className="h-10 w-auto lg:h-12" />
+      <header className="container-site py-3 sm:py-4">
+        <Logo variant="cor" className="h-9 w-auto sm:h-11" />
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-5 pt-2 pb-14 sm:pb-20">
+      <main className="flex flex-1 items-center justify-center px-5 pt-4 pb-5 sm:pt-5 sm:pb-8">
         <motion.div
           className="relative w-full max-w-xl"
           initial={reduce ? false : { opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
         >
-          <Estrela className="absolute -top-10 -right-3 z-10 size-20 text-sol sm:-top-12 sm:-right-12 sm:size-28">
-            <Raio className="size-8 text-white sm:size-11" />
+          <Estrela className="absolute -top-9 -right-3 z-10 size-16 text-sol sm:-top-11 sm:-right-11 sm:size-24">
+            <Raio className="size-7 text-white sm:size-9" />
           </Estrela>
 
-          <div className="rounded-md border-2 border-noite bg-white p-5 shadow-[8px_8px_0_#ff7a00] sm:p-10 sm:shadow-[10px_10px_0_#ff7a00]">
+          <div className="rounded-md border-2 border-noite bg-white px-5 py-4 shadow-[8px_8px_0_#ff7a00] sm:px-9 sm:py-6 sm:shadow-[10px_10px_0_#ff7a00]">
             {resultado ? (
               <div className="py-6 text-center">
                 <span aria-hidden className="mx-auto grid size-16 place-items-center rounded-full bg-noite text-sol">
@@ -141,22 +153,41 @@ export function Orcamento() {
                     exit={reduce ? undefined : { opacity: 0, x: -24 }}
                     transition={{ duration: 0.25, ease }}
                   >
-                    <div className="mt-8 text-center">
+                    <div className="mt-4 text-center">
                       <h1
                         ref={titulo}
                         tabIndex={-1}
-                        className="inline-block -rotate-[1.5deg] bg-noite px-4 pt-2 pb-2.5 font-display text-[1.7rem] leading-tight text-white outline-none texto-3d sm:px-6 sm:text-[2.3rem]"
+                        className="inline-block -rotate-[1.5deg] bg-noite px-4 pt-2 pb-2.5 font-display text-[1.7rem] leading-tight text-white outline-none texto-3d sm:px-6 sm:text-[2.1rem]"
                       >
                         {TITULOS[etapa]}
                       </h1>
                     </div>
 
-                    {etapa === 0 && <Opcoes nome="fatura" legenda="Quanto você paga de energia por mês?" opcoes={FATURAS} valor={fatura} aoEscolher={setFatura} />}
-                    {etapa === 1 && <Opcoes nome="telhado" legenda="Tipo de telhado" opcoes={TELHADOS} valor={telhado} aoEscolher={setTelhado} />}
+                    {etapa === 0 && (
+                      <Opcoes
+                        nome="servico"
+                        legenda="Escolha o serviço"
+                        inicio
+                        opcoes={SERVICOS}
+                        valor={servico}
+                        aoEscolher={(v) => {
+                          if (v !== servico) setDetalhe('')
+                          setServico(v)
+                        }}
+                      />
+                    )}
+                    {etapa === 1 && servico && (
+                      <Opcoes
+                        nome="detalhe"
+                        legenda={DETALHES[servico].pergunta}
+                        opcoes={DETALHES[servico].opcoes.map((o) => ({ valor: o, nome: o }))}
+                        valor={detalhe}
+                        aoEscolher={setDetalhe}
+                      />
+                    )}
                     {etapa === 2 && (
-                      <div className="mt-7 space-y-5">
-                        <p className="text-center text-sm text-tinta">Todos os campos são obrigatórios.</p>
-                        <label className="block">
+                      <div className="mt-4 grid gap-2.5 sm:grid-cols-2 sm:gap-4">
+                        <label className="block sm:col-span-2">
                           <span className={rotulo}>Nome completo</span>
                           <input required name="nome" autoComplete="name" maxLength={120} value={nome} onChange={(e) => setNome(e.target.value)} className={campo} placeholder="Seu nome e sobrenome" />
                         </label>
@@ -175,35 +206,29 @@ export function Orcamento() {
                             placeholder="(83) 99999-9999"
                           />
                         </label>
-                        <div className="grid grid-cols-[6rem_1fr] gap-4">
-                          <label className="block">
-                            <span className={rotulo}>UF</span>
-                            <select required name="uf" autoComplete="address-level1" value={uf} onChange={(e) => setUf(e.target.value)} className={campo}>
-                              {UFS.map((u) => (
-                                <option key={u}>{u}</option>
-                              ))}
-                            </select>
-                          </label>
-                          <label className="block">
-                            <span className={rotulo}>Cidade</span>
-                            <input required name="cidade" autoComplete="address-level2" maxLength={70} value={cidade} onChange={(e) => setCidade(e.target.value)} className={campo} placeholder="Sua cidade" />
-                          </label>
-                        </div>
+                        <label className="block">
+                          <span className={rotulo}>Cidade (Paraíba)</span>
+                          <input required name="cidade" list="cidades" autoComplete="address-level2" maxLength={70} value={cidade} onChange={(e) => setCidade(e.target.value)} className={campo} placeholder="Sua cidade" />
+                          <datalist id="cidades">
+                            {cities.map((c) => (
+                              <option key={c} value={c} />
+                            ))}
+                          </datalist>
+                        </label>
                       </div>
                     )}
                   </motion.div>
                 </AnimatePresence>
 
-                <p className="mt-7 border-t-2 border-noite/10 pt-5 text-[0.82rem] leading-relaxed text-tinta">
-                  Usamos seus dados somente para atender este pedido, conforme a{' '}
-                  <strong className="font-semibold text-noite">Lei Geral de Proteção de Dados (LGPD)</strong>.
+                <p className="mt-4 border-t-2 border-noite/10 pt-3 text-[0.76rem] leading-snug text-tinta">
+                  Usamos seus dados só para atender este pedido, conforme a <strong className="font-semibold text-noite">LGPD</strong>.
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
-                  <Button variant="ghost-dark" size="lg" icon={false} disabled={etapa === 0 || enviando} onClick={() => setEtapa(etapa - 1)} className="max-sm:px-3 disabled:pointer-events-none disabled:opacity-40">
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4">
+                  <Button variant="ghost-dark" icon={false} disabled={etapa === 0 || enviando} onClick={() => setEtapa(etapa - 1)} className="max-sm:px-3 disabled:pointer-events-none disabled:opacity-40">
                     Voltar
                   </Button>
-                  <Button type="submit" size="lg" icon={false} disabled={!completo || enviando} className="max-sm:px-3 disabled:pointer-events-none disabled:opacity-45">
+                  <Button type="submit" icon={false} disabled={!completo || enviando} className="max-sm:px-3 disabled:pointer-events-none disabled:opacity-45">
                     {etapa < 2 ? 'Continuar' : enviando ? 'Enviando...' : 'Enviar agora'}
                   </Button>
                 </div>
@@ -215,7 +240,7 @@ export function Orcamento() {
           </div>
 
           {(erro || resultado) && wa && (
-            <p className="mt-8 text-center text-sm text-tinta">
+            <p className="mt-6 text-center text-sm text-tinta">
               <a href={wa} target="_blank" rel="noopener noreferrer" className="font-medium text-noite underline underline-offset-4">
                 Falar direto no WhatsApp
               </a>
@@ -227,18 +252,33 @@ export function Orcamento() {
   )
 }
 
-function Opcoes({ nome, legenda, opcoes, valor, aoEscolher }: { nome: string; legenda: string; opcoes: string[]; valor: string; aoEscolher: (v: string) => void }) {
+function Opcoes<T extends string>({
+  nome,
+  legenda,
+  opcoes,
+  valor,
+  aoEscolher,
+  inicio = false,
+}: {
+  nome: string
+  legenda: string
+  opcoes: { valor: T; nome: string }[]
+  valor: string
+  aoEscolher: (v: T) => void
+  /** Primeira etapa: o título já é a pergunta, e há mais opções. */
+  inicio?: boolean
+}) {
   return (
-    <fieldset className="mt-7">
-      <legend className="mb-3 text-sm font-medium text-tinta">{legenda}</legend>
-      <div className="grid grid-cols-2 gap-3">
+    <fieldset className="mt-4">
+      <legend className={inicio ? 'sr-only' : 'mb-2 text-sm font-medium text-tinta'}>{legenda}</legend>
+      <div className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${inicio ? 'sm:grid-cols-3' : ''}`}>
         {opcoes.map((o) => (
           <label
-            key={o}
-            className="flex min-h-16 cursor-pointer items-center justify-center rounded-md border-2 border-noite/15 bg-papel px-2 text-center text-[0.92rem] font-semibold transition hover:border-noite/50 has-checked:border-noite has-checked:bg-noite has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-sol sm:text-base"
+            key={o.valor}
+            className="flex min-h-13 sm:min-h-14 cursor-pointer items-center justify-center rounded-md border-2 border-noite/15 bg-papel px-2 text-center text-[0.92rem] font-semibold transition hover:border-noite/50 has-checked:border-noite has-checked:bg-noite has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-sol sm:text-base"
           >
-            <input type="radio" name={nome} value={o} checked={valor === o} onChange={() => aoEscolher(o)} className="sr-only" />
-            {o}
+            <input type="radio" name={nome} value={o.valor} checked={valor === o.valor} onChange={() => aoEscolher(o.valor)} className="sr-only" />
+            {o.nome}
           </label>
         ))}
       </div>

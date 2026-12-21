@@ -55,7 +55,7 @@ com uma mensagem pronta.
 
 ## Página /orcamento
 
-Landing page em três etapas (fatura, projeto e contato), em `src/components/Orcamento.tsx`, sem menu nem rodapé.
+Landing page em três etapas (serviço, detalhes e contato), em uma tela só, em `src/components/Orcamento.tsx`, sem menu nem rodapé.
 O pedido segue o mesmo caminho do formulário de contato, descrito abaixo.
 
 Qualquer outro endereço mostra a página 404 (`src/components/NaoEncontrada.tsx`).
